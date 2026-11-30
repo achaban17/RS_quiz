@@ -168,7 +168,7 @@
     const t = TYPE_LABEL[q.type];
     root.innerHTML = bar(`<div class="count-pill" style="font-size:16px">${q.index + 1} / ${q.total}</div>`) + `
       <div class="center ready-host">
-        <div class="ready-scene anim-zoom">${FX.questionPic({ id: q.qid, pic: q.pic, text: q.text })}</div>
+        <div class="ready-scene anim-zoom">${FX.questionPic({ id: q.qid, pic: q.pic, text: q.text, theme: q.theme })}</div>
         <div style="display:flex;flex-direction:column;gap:14px;align-items:center;max-width:900px;text-align:center">
           <div class="qtype-pill">${t.icon} ${t.name}</div>
           ${q.points === 'double' ? `<div class="double-badge">${ic('bolt')} ПОДВІЙНІ БАЛИ</div>` : ''}
@@ -215,7 +215,7 @@
         <div class="mid">
           <div class="ring" id="h-ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.2)" stroke-width="12" fill="none"/>
             <circle id="h-arc" cx="75" cy="75" r="64" stroke="#FFC93C" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="num" id="h-sec">${q.time}</div></div>
-          <div class="host-scene">${FX.questionPic({ id: q.qid, pic: q.pic, text: q.text })}</div>
+          <div class="host-scene">${FX.questionPic({ id: q.qid, pic: q.pic, text: q.text, theme: q.theme })}</div>
           <div class="answered-box"><div class="n" id="h-answered">${st.answered || 0}</div><div class="head">відповідей<br>з ${st.players.length}</div></div>
         </div>
         ${optionsHtml(q)}

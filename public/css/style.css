@@ -951,3 +951,38 @@ body.admin .sound-dock { bottom: 84px; }
 .crypto-mascot { width: 150px; align-self: center; margin-top: auto; }
 @media (max-width: 900px) { .crypto-grid { grid-template-columns: 1fr; } .cb-row { grid-template-columns: 30px 44px 1fr auto; } .cb-row .cbar { display: none; } }
 @media (max-width: 560px) { .chest { width: 96px; height: 104px; border-radius: 22px; } .chest .ic { width: 50px; height: 50px; } .chest.open .ic { width: 40px; height: 40px; } .chests { gap: 10px; flex-wrap: nowrap; } .q-head .q-pic { width: 72px; } .ready-host { gap: 16px; } }
+/* святкові сцени */
+.a-batfly { animation: s-batfly 3s ease-in-out infinite; }
+.a-ghost { animation: s-ghost 3s ease-in-out infinite; }
+.a-broom { animation: s-broom 5s ease-in-out infinite; }
+.a-candyfall { animation: s-candyfall 2s ease-in infinite; }
+.a-blinklight { animation: s-blinklight 1.2s steps(2) infinite; }
+.a-firework { animation: s-firework 2.2s ease-out infinite; }
+.a-tickhand { animation: s-spin 6s steps(60) infinite; transform-origin: 50% 100% !important; }
+.a-hop { animation: s-jump .9s ease-in-out infinite; transform-origin: 50% 100%; }
+.a-ring { animation: s-ring .5s ease-in-out infinite alternate; transform-origin: 50% 0% !important; }
+.a-flame2 { animation: s-flame .15s linear infinite alternate; transform-origin: 50% 100% !important; }
+.a-leaf { animation: s-leaf 5s linear infinite; }
+.a-bounce { animation: s-bounce 1s cubic-bezier(.3, 0, .6, 1) infinite; }
+.a-flyacross { animation: s-flyacross 7s linear infinite; }
+.a-sled { animation: s-sled 3.2s ease-in-out infinite; }
+@keyframes s-batfly { 0%, 100% { transform: translate(0, 0) scaleY(1); } 25% { transform: translate(14px, -8px) scaleY(.5); } 50% { transform: translate(28px, 0) scaleY(1); } 75% { transform: translate(14px, 8px) scaleY(.5); } }
+@keyframes s-ghost { 0%, 100% { transform: translate(0, 0); opacity: .9; } 50% { transform: translate(-10px, -12px); opacity: 1; } }
+@keyframes s-broom { 0%, 100% { transform: translate(-30px, 10px) rotate(-4deg); } 50% { transform: translate(30px, -14px) rotate(4deg); } }
+@keyframes s-candyfall { 0% { transform: translateY(-40px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(130px) rotate(360deg); opacity: 0; } }
+@keyframes s-blinklight { 50% { opacity: .3; } }
+@keyframes s-firework { 0% { transform: scale(.1); opacity: 0; } 15% { opacity: 1; } 70% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes s-ring { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes s-leaf { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-40px, 260px) rotate(540deg); opacity: .8; } }
+@keyframes s-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+@keyframes s-flyacross { from { transform: translateX(-40px); } to { transform: translateX(360px); } }
+@keyframes s-sled { 0%, 100% { transform: translate(-40px, -16px) rotate(10deg); } 50% { transform: translate(40px, 14px) rotate(14deg); } }
+.ed-row2 { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; align-items: end; }
+.pic-tabs { margin: 0 0 12px; }
+.pic-tabs .chip { background: var(--blue-l); color: var(--blue); }
+.pic-tabs .chip.on { background: var(--blue); color: #fff; }
+.pic-tabs .chip small { opacity: .7; }
+.sd-track select { flex: 1; min-width: 0; border: 2px solid var(--line); border-radius: 10px; padding: 6px 8px; font-weight: 800; font-size: 13px; background: #fff; }
+.sd-prev { border: 0; background: var(--blue-l); color: var(--blue); width: 34px; height: 34px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; flex: none; }
+.sd-prev .ic { width: 18px; height: 18px; }
+.sd-panel { width: 310px; }

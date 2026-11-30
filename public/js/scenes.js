@@ -6,6 +6,8 @@
     sky: ['#E3F2FF', '#BFE0FF'], mint: ['#DFFBF1', '#B5F0DA'], lav: ['#EEE8FF', '#D6CCFF'], peach: ['#FFF0E3', '#FFD9BE'],
     sun: ['#FFF8D6', '#FFE89A'], pink: ['#FFE9F3', '#FFCDE3'], night: ['#1E1B4B', '#3B3496'], space: ['#0B1640', '#1E2A78'],
     lab: ['#E6FAFF', '#BCEBF7'], grass: ['#E9FBE3', '#C4EFB4'], snow: ['#EEF6FF', '#D7E8FA'], sunset: ['#FFE3D6', '#FFC3D9'],
+    halloween: ['#2A1B4E', '#5B2A86'], xmas: ['#0F2A5C', '#2453A8'], love: ['#FFE4EE', '#FFC2D9'], ua: ['#BFE3FF', '#FFF3B0'],
+    autumn: ['#FFF0D9', '#FFCF96'], spring: ['#ECFFEF', '#C8F0FF'], summer: ['#CFF2FF', '#FFF2B8'],
   };
 
   // ── Маскот ──
@@ -16,7 +18,7 @@
       case 'happy': return both((x, y) => `<path d="M${x - 9} ${y + 3} Q${x} ${y - 9} ${x + 9} ${y + 3}" stroke="${W}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`);
       case 'closed': return both((x, y) => `<path d="M${x - 9} ${y} Q${x} ${y + 6} ${x + 9} ${y}" stroke="${W}" stroke-width="4" fill="none" stroke-linecap="round"/>`);
       case 'tired': return both((x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${W}"/><circle cx="${x}" cy="${y + 3}" r="3.5" fill="${B}"/><path d="M${x - 10} ${y - 1} H${x + 10} V${y - 11} H${x - 10}Z" fill="${B}"/><line x1="${x - 10}" y1="${y - 1}" x2="${x + 10}" y2="${y - 1}" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/>`);
-      case 'wide': return both((x, y) => `<circle cx="${x}" cy="${y}" r="12" fill="${W}"/><circle cx="${x}" cy="${y}" r="3.5" fill="${B}"/>`);
+      case 'wide': return both((x, y) => `<circle cx="${x}" cy="${y}" r="12" fill="${W}"/><circle cx="${x}" cy="${y}" r="3.5" fill="${B}"/><circle cx="${x + 1.5}" cy="${y - 1.5}" r="1.1" fill="${W}"/><path d="M${x - 11} ${y - 15} q11 -6 22 0" stroke="${W}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>`);
       case 'star': return both((x, y) => star(x, y, 11, '#FFD23F'));
       case 'swirl': return both((x, y) => `<g class="a-spin"><path d="M${x} ${y} m-2 0 a2 2 0 1 1 4 0 a4 4 0 1 1 -8 0 a6 6 0 1 1 12 0 a8 8 0 1 1 -16 0" stroke="${W}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`);
       case 'up': return both((x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${W}"/><circle cx="${x + 1}" cy="${y - 4}" r="3.6" fill="${B}"/>`);
@@ -25,7 +27,7 @@
       case 'love': return both((x, y) => heart(x, y, 1.05, '#FF5A8A'));
       case 'focus': return both((x, y) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="5" fill="${W}"/><circle cx="${x + 2}" cy="${y}" r="3" fill="${B}"/>`);
       case 'cool': return `<path d="M74 116 H166 V124 Q166 140 148 140 Q130 140 126 128 H114 Q110 140 92 140 Q74 140 74 124Z" fill="#111827"/><path d="M82 122 l8 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
-      default: return `<g class="a-blink">${both((x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${W}"/><circle cx="${x + 2}" cy="${y + 1}" r="3.6" fill="${B}"/>`)}</g>`;
+      default: return `<g class="a-blink">${both((x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="${W}"/><circle cx="${x + 2}" cy="${y + 1}" r="3.8" fill="${B}"/><circle cx="${x + 3.5}" cy="${y - 0.5}" r="1.3" fill="${W}"/>`)}</g>`;
     }
   }
   function mouth(t) {
@@ -72,9 +74,15 @@
     return `<g transform="translate(${(x - 110 * s).toFixed(1)} ${(y - 230 * s).toFixed(1)}) scale(${s})"><g class="${o.anim || 'a-bob'}">
       ${o.shadow === false ? '' : '<ellipse cx="110" cy="230" rx="66" ry="7" fill="rgba(0,0,0,.14)"/>'}
       ${legs(o.legs)}${back}
-      <rect x="56" y="26" width="42" height="28" rx="6" fill="${W}" stroke="${OUT}" stroke-width="3"/><rect x="122" y="26" width="42" height="28" rx="6" fill="${W}" stroke="${OUT}" stroke-width="3"/>
-      <rect x="34" y="46" width="152" height="150" rx="16" fill="${W}" stroke="${OUT}" stroke-width="3"/>
-      <path d="M56 128 C50 104 92 96 130 94 C168 92 180 112 172 138 C164 164 122 172 92 168 C66 164 59 150 56 128 Z" fill="${B}"/>
+      <rect x="56" y="26" width="42" height="28" rx="6" fill="url(#rsStud)" stroke="${OUT}" stroke-width="3"/><rect x="122" y="26" width="42" height="28" rx="6" fill="url(#rsStud)" stroke="${OUT}" stroke-width="3"/>
+      <rect x="62" y="30" width="18" height="5" rx="2.5" fill="#fff"/><rect x="128" y="30" width="18" height="5" rx="2.5" fill="#fff"/>
+      <rect x="34" y="46" width="152" height="150" rx="16" fill="url(#rsBody)" stroke="${OUT}" stroke-width="3"/>
+      <path d="M46 92 V64 q0 -8 8 -8 h46" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M40 180 q0 10 10 10 h120 q10 0 10 -10" stroke="#D3DEFB" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g fill="#C9D6FF"><circle cx="50" cy="180" r="4"/><circle cx="170" cy="180" r="4"/><circle cx="170" cy="62" r="4"/></g>
+      <path d="M100 182 h20 M102 188 h16" stroke="#B9C9F5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M56 128 C50 104 92 96 130 94 C168 92 180 112 172 138 C164 164 122 172 92 168 C66 164 59 150 56 128 Z" fill="url(#rsFace)" stroke="#0836B0" stroke-width="2"/>
+      <path d="M68 118 C72 106 92 100 112 100" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".28"/>
       ${eyes(o.eyes)}${mouth(o.mouth)}
       <circle cx="74" cy="146" r="6" fill="#FF7EA8" opacity="${o.blush ? .9 : .55}"/><circle cx="166" cy="142" r="6" fill="#FF7EA8" opacity="${o.blush ? .9 : .55}"/>
       ${o.sweat ? `<path class="a-drip" d="M178 70 q8 12 0 16 q-8 -4 0 -16z" fill="#7DD3FC"/>` : ''}
@@ -95,11 +103,11 @@
   const txt = (x, y, t, size = 16, fill = B, cls = '', extra = '') => `<text class="${cls}" x="${x}" y="${y}" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="${size}" fill="${fill}" text-anchor="middle" ${extra}>${t}</text>`;
   const sparkles = (pts, fill = '#FFD23F') => pts.map(([x, y, r], i) => g('a-twinkle', star(x, y, r, fill), '') .replace('class="a-twinkle"', `class="a-twinkle" style="animation-delay:${(i * 0.37).toFixed(2)}s"`)).join('');
   const floatUp = (items) => items.map(([x, y, inner], i) => `<g transform="translate(${x} ${y})"><g class="a-float" style="animation-delay:${(i * 0.6).toFixed(1)}s">${inner}</g></g>`).join('');
-  const laptop = (x, y, screen = '') => `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="96" height="60" rx="7" fill="#1F2937"/><rect x="6" y="6" width="84" height="48" rx="3" fill="#0B1640"/><g clip-path="inset(0)">${screen}</g><rect x="-12" y="58" width="120" height="9" rx="4.5" fill="#374151"/><circle cx="48" cy="3.5" r="1.5" fill="#6B7280"/></g>`;
+  const laptop = (x, y, screen = '') => `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="96" height="60" rx="7" fill="#1F2937"/><rect x="6" y="6" width="84" height="48" rx="3" fill="#0B1640"/>${screen}<path d="M8 8 L40 8 L18 52 L8 52Z" fill="#fff" opacity=".06"/><path d="M-12 60 H108 L114 68 H-18Z" fill="#4B5563"/><path d="M-18 68 H114 V71 Q114 73 112 73 H-16 Q-18 73 -18 71Z" fill="#374151"/>${[0, 1, 2].map(r => `<path d="M${-4 + r * 2} ${62 + r * 2} H${100 - r * 2}" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="5 2.5"/>`).join('')}<circle cx="48" cy="3.5" r="1.5" fill="#6B7280"/><rect x="38" y="66" width="20" height="3" rx="1.5" fill="#6B7280"/></g>`;
   const codeLines = (clr = ['#7CF5FF', '#FFD23F', '#FF7EC7', '#9DF59D']) => `<svg x="6" y="6" width="84" height="48" overflow="hidden"><g class="a-scroll">${Array.from({ length: 12 }, (_, i) => `<rect x="${6 + (i % 3) * 8}" y="${4 + i * 8}" width="${22 + ((i * 37) % 40)}" height="4" rx="2" fill="${clr[i % clr.length]}"/>`).join('')}</g></svg>`;
-  const desk = (y = 196, c = '#C68A54') => `<rect x="20" y="${y}" width="280" height="12" rx="5" fill="${c}"/><rect x="40" y="${y + 10}" width="10" height="34" fill="${c}" opacity=".85"/><rect x="270" y="${y + 10}" width="10" height="34" fill="${c}" opacity=".85"/>`;
+  const desk = (y = 196, c = '#C68A54') => `<rect x="40" y="${y + 10}" width="10" height="34" fill="${c}" opacity=".8"/><rect x="230" y="${y + 10}" width="50" height="30" rx="3" fill="${c}" opacity=".9"/><rect x="246" y="${y + 20}" width="18" height="4" rx="2" fill="#7A4A1F" opacity=".6"/><rect x="20" y="${y}" width="280" height="12" rx="5" fill="${c}"/><rect x="24" y="${y + 1.5}" width="272" height="3" rx="1.5" fill="#fff" opacity=".3"/><path d="M60 ${y + 7} h50 M150 ${y + 8} h70" stroke="#7A4A1F" stroke-width="1.2" opacity=".35"/>`;
   const ground = (c = 'rgba(10,68,220,.12)') => `<ellipse cx="160" cy="226" rx="150" ry="14" fill="${c}"/>`;
-  const bulb = (x, y, on = true, cls = 'a-pop') => `<g transform="translate(${x} ${y})"><g class="${cls}">${on ? '<circle cx="0" cy="-4" r="26" fill="#FFE066" opacity=".35"/>' : ''}<path d="M0 -22 a16 16 0 0 1 9 29 v6 h-18 v-6 a16 16 0 0 1 9 -29z" fill="${on ? '#FFD23F' : '#E5E7EB'}" stroke="#B45309" stroke-width="2.5"/><rect x="-8" y="13" width="16" height="7" rx="2" fill="#9CA3AF"/>${on ? '<path d="M-24 -26 l-6 -6 M24 -26 l6 -6 M0 -36 v-8 M-30 -4 h-8 M30 -4 h8" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>' : ''}</g></g>`;
+  const bulb = (x, y, on = true, cls = 'a-pop') => `<g transform="translate(${x} ${y})"><g class="${cls}">${on ? '<circle cx="0" cy="-4" r="26" fill="#FFE066" opacity=".35"/>' : ''}<path d="M0 -22 a16 16 0 0 1 9 29 v6 h-18 v-6 a16 16 0 0 1 9 -29z" fill="${on ? '#FFD23F' : '#E5E7EB'}" stroke="#B45309" stroke-width="2.5"/><path d="M-8 -12 q2 -6 8 -7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-4 6 l2 -8 l2 6 l2 -6 l2 8" stroke="#B45309" stroke-width="1.6" fill="none"/><rect x="-8" y="13" width="16" height="7" rx="2" fill="#9CA3AF"/><path d="M-8 16 h16" stroke="#6B7280" stroke-width="1.5"/>${on ? '<path d="M-24 -26 l-6 -6 M24 -26 l6 -6 M0 -36 v-8 M-30 -4 h-8 M30 -4 h8" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>' : ''}</g></g>`;
   const qmark = (x, y, d = 0, c = B) => `<g transform="translate(${x} ${y})"><g class="a-float" style="animation-delay:${d}s">${txt(0, 0, '?', 30, c)}</g></g>`;
   const zzz = (x, y) => floatUp([[x, y, txt(0, 0, 'z', 18, B)], [x + 10, y - 6, txt(0, 0, 'Z', 24, B)], [x + 20, y - 14, txt(0, 0, 'z', 16, B)]]);
   const gear = (x, y, r, c, cls = 'a-spin') => {
@@ -109,7 +117,7 @@
   };
   const cube = (x, y, s, cls = 'a-spinY', c1 = '#3EC5FF', c2 = '#1E7BFF', c3 = '#0A44DC') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><path d="M0 -20 L18 -10 L0 0 L-18 -10Z" fill="${c1}"/><path d="M-18 -10 L0 0 L0 22 L-18 12Z" fill="${c2}"/><path d="M18 -10 L0 0 L0 22 L18 12Z" fill="${c3}"/></g></g>`;
   const bugSm = (x, y, cls = 'a-crawl') => `<g transform="translate(${x} ${y})"><g class="${cls}"><ellipse cx="0" cy="0" rx="14" ry="10" fill="#7C3AED"/><circle cx="-12" cy="-4" r="7" fill="#7C3AED"/><circle cx="-14" cy="-6" r="2.5" fill="#fff"/><circle cx="-14.5" cy="-6" r="1.2" fill="#111"/><path d="M-6 8 l-4 6 M2 9 l0 7 M8 8 l4 6 M-16 -10 q-4 -8 -10 -8" stroke="#2D1B69" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="4" cy="-3" r="2.5" fill="#FDE047"/></g></g>`;
-  const coffee = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-14 -20 h28 v22 a8 8 0 0 1 -8 8 h-12 a8 8 0 0 1 -8 -8z" fill="#FF8A3D"/><path d="M14 -14 a7 7 0 0 1 0 12" stroke="#FF8A3D" stroke-width="4" fill="none"/>${floatUp([[-6, -26, '<path d="M0 0 q-5 -6 0 -12 q5 -6 0 -12" stroke="#9CA3AF" stroke-width="3" fill="none" stroke-linecap="round"/>'], [6, -26, '<path d="M0 0 q-5 -6 0 -12 q5 -6 0 -12" stroke="#9CA3AF" stroke-width="3" fill="none" stroke-linecap="round"/>']])}</g>`;
+  const coffee = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="11" rx="20" ry="4" fill="rgba(0,0,0,.15)"/><path d="M-14 -20 h28 v22 a8 8 0 0 1 -8 8 h-12 a8 8 0 0 1 -8 -8z" fill="#FF8A3D"/><ellipse cx="0" cy="-20" rx="14" ry="3.5" fill="#7A3E1A"/><path d="M-9 -14 v16" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/>${'<path d="M0 -2 c-5 -4 -6 -9 -2 -10 c2 0 2 2 2 2 c0 0 0 -2 2 -2 c4 1 3 6 -2 10z" fill="#fff" opacity=".85"/>'}<path d="M14 -14 a7 7 0 0 1 0 12" stroke="#FF8A3D" stroke-width="4" fill="none"/>${floatUp([[-6, -26, '<path d="M0 0 q-5 -6 0 -12 q5 -6 0 -12" stroke="#9CA3AF" stroke-width="3" fill="none" stroke-linecap="round"/>'], [6, -26, '<path d="M0 0 q-5 -6 0 -12 q5 -6 0 -12" stroke="#9CA3AF" stroke-width="3" fill="none" stroke-linecap="round"/>']])}</g>`;
   const rocketBig = (x, y, s = 1, cls = 'a-shake') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><path d="M0 -70 C26 -50 30 -10 22 20 H-22 C-30 -10 -26 -50 0 -70Z" fill="#fff" stroke="#1F2937" stroke-width="3"/><circle cx="0" cy="-22" r="11" fill="#3EC5FF" stroke="#1F2937" stroke-width="3"/><path d="M-22 0 L-38 26 L-20 20Z M22 0 L38 26 L20 20Z" fill="#FF5A5F"/><path d="M0 -70 C12 -60 18 -50 20 -44 H-20 C-18 -50 -12 -60 0 -70Z" fill="#FF5A5F"/><g class="a-flame"><path d="M-14 20 Q0 64 14 20Z" fill="#FFB020"/><path d="M-7 20 Q0 44 7 20Z" fill="#FFF3B0"/></g></g></g>`;
   const cloud = (x, y, s = 1, c = '#fff', cls = 'a-drift') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><path d="M-30 10 a14 14 0 0 1 4 -27 a20 20 0 0 1 38 -4 a14 14 0 0 1 18 31z" fill="${c}"/></g></g>`;
   const note = (x, y, d) => `<g transform="translate(${x} ${y})"><g class="a-float" style="animation-delay:${d}s"><path d="M0 0 v-22 l14 -4 v20" stroke="${B}" stroke-width="3.5" fill="none"/><ellipse cx="-4" cy="2" rx="6" ry="4.5" fill="${B}"/><ellipse cx="10" cy="-2" rx="6" ry="4.5" fill="${B}"/></g></g>`;
@@ -121,7 +129,7 @@
 
   // ── Сцени ──
   const S = [];
-  const add = (id, title, bg, body) => S.push({ id, title, bg, body });
+  const add = (id, title, bg, body, cat = 'study') => S.push({ id, title, bg, body, cat });
 
   add('newton', 'Яблуко Ньютона', 'grass', () => `${ground()}<path d="M20 120 Q40 40 110 50 Q160 20 200 60 Q250 50 250 110 Q240 140 180 130 Q120 150 70 135 Q20 150 20 120Z" fill="#7BD94A"/><rect x="200" y="110" width="22" height="110" rx="8" fill="#9A6B3F"/>
     ${bot({ x: 150, eyes: 'wide', mouth: 'o', arms: 'head', anim: 'a-ouch' })}
@@ -210,24 +218,179 @@
   add('robot-arm', 'Роборука', 'lab', () => `${ground()}<g transform="translate(240 220)"><rect x="-30" y="-14" width="60" height="14" rx="4" fill="#475569"/><g class="a-armswing"><rect x="-8" y="-90" width="16" height="78" rx="6" fill="#FFB020"/><circle cx="0" cy="-90" r="10" fill="#475569"/><g transform="translate(0 -90)"><g class="a-armswing2"><rect x="-6" y="-56" width="12" height="56" rx="5" fill="#FFB020"/><path d="M-12 -60 l-6 -12 M12 -60 l6 -12" stroke="#475569" stroke-width="5" stroke-linecap="round"/></g></g></g></g>${bot({ x: 100, eyes: 'wide', mouth: 'grin', arms: 'cheer', anim: 'a-bob' })}`);
   add('stretch', 'Зарядка', 'mint', () => `${ground()}${bot({ x: 160, eyes: 'happy', mouth: 'smile', arms: 'cheer', anim: 'a-squat' })}${sparkles([[70, 80, 7], [250, 90, 7]], '#fff')}`);
 
+  // ═════════════ СВЯТКОВІ ТА СЕЗОННІ СЦЕНИ ═════════════
+  const pumpkin = (x, y, s = 1, cls = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><ellipse cx="-14" cy="0" rx="16" ry="20" fill="#F97316"/><ellipse cx="14" cy="0" rx="16" ry="20" fill="#F97316"/><ellipse cx="0" cy="0" rx="17" ry="22" fill="#FB923C"/><path d="M-2 -22 q2 -10 8 -12" stroke="#4D7C0F" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-12 -6 l6 -6 l6 6z M6 -6 l6 -6 l6 6z" fill="#7C2D12"/><path d="M-14 6 q14 12 28 0 l-4 4 l-4 -3 l-4 4 l-4 -4 l-4 3z" fill="#7C2D12"/><circle class="a-flicker" cx="0" cy="0" r="10" fill="#FDE047" opacity=".25"/></g></g>`;
+  const bat = (x, y, d = 0) => `<g transform="translate(${x} ${y})"><g class="a-batfly" style="animation-delay:${d}s"><path d="M0 0 q-6 -8 -16 -6 q4 4 2 8 q-6 -2 -10 2 q8 2 14 2 q4 4 10 0 q6 4 10 0 q6 0 14 -2 q-4 -4 -10 -2 q-2 -4 2 -8 q-10 -2 -16 6z" fill="#1F1235"/><circle cx="-2" cy="1" r="1" fill="#FDE047"/><circle cx="2" cy="1" r="1" fill="#FDE047"/></g></g>`;
+  const ghost = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="a-ghost"><path d="M-24 30 V-6 a24 24 0 0 1 48 0 V30 l-8 -7 l-8 7 l-8 -7 l-8 7 l-8 -7z" fill="#fff" opacity=".95"/><ellipse cx="-8" cy="-4" rx="4" ry="6" fill="#1F2937"/><ellipse cx="8" cy="-4" rx="4" ry="6" fill="#1F2937"/><ellipse cx="0" cy="10" rx="5" ry="6" fill="#1F2937"/><circle cx="-14" cy="4" r="3" fill="#FFB3C7"/><circle cx="14" cy="4" r="3" fill="#FFB3C7"/></g></g>`;
+  const web = (x, y, r = 50) => `<g transform="translate(${x} ${y})" stroke="#fff" stroke-width="1.4" fill="none" opacity=".55">${[0, 30, 60, 90].map(a => `<line x1="0" y1="0" x2="${(r * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(r * Math.sin(a * Math.PI / 180)).toFixed(1)}"/>`).join('')}${[.35, .6, .85].map(k => `<path d="M${(r * k).toFixed(1)} 0 Q${(r * k * .8).toFixed(1)} ${(r * k * .4).toFixed(1)} ${(r * k * .87).toFixed(1)} ${(r * k * .5).toFixed(1)} Q${(r * k * .55).toFixed(1)} ${(r * k * .75).toFixed(1)} ${(r * k * .5).toFixed(1)} ${(r * k * .87).toFixed(1)} Q${(r * k * .35).toFixed(1)} ${(r * k * .9).toFixed(1)} 0 ${(r * k).toFixed(1)}"/>`).join('')}</g>`;
+  const moon = (x, y, r = 22, c = '#FDE68A') => `<circle cx="${x}" cy="${y}" r="${r + 10}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - r * .3}" cy="${y - r * .2}" r="${r * .2}" fill="#000" opacity=".08"/><circle cx="${x + r * .35}" cy="${y + r * .3}" r="${r * .14}" fill="#000" opacity=".08"/>`;
+  const candy = (x, y, c = '#FF5A8A', cls = '') => `<g transform="translate(${x} ${y})"><g class="${cls}"><path d="M-12 -5 l-6 -5 v20 l6 -5z M12 -5 l6 -5 v20 l6 0 l-6 -5z" fill="${c}" opacity=".8"/><ellipse rx="12" ry="8" fill="${c}"/><path d="M-6 -6 q6 12 12 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></g></g>`;
+  const xtree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="62" width="16" height="18" fill="#7A4A1F"/><path d="M0 -70 L34 -20 H18 L44 22 H24 L54 66 H-54 L-24 22 H-44 L-18 -20 H-34Z" fill="#15803D"/><path d="M0 -70 L-34 -20 H-18 L-44 22 H-24 L-54 66 H0Z" fill="#166534" opacity=".5"/>
+    <path d="M-30 -10 Q0 4 26 -14 M-40 34 Q0 50 40 30" stroke="#FDE047" stroke-width="2" fill="none" opacity=".8"/>
+    ${[[-16, -24, '#FF4D5E'], [14, -8, '#3EC5FF'], [-26, 20, '#FFC93C'], [22, 36, '#FF7EC7'], [-8, 44, '#3EC5FF'], [30, 8, '#FFC93C'], [-34, 52, '#FF4D5E'], [6, 14, '#9B6CFF']].map(([cx, cy, c], i) => `<circle class="a-blinklight" style="animation-delay:${(i * .27).toFixed(2)}s" cx="${cx}" cy="${cy}" r="5.5" fill="${c}"/>`).join('')}
+    ${star(0, -74, 13, '#FFD23F', 'a-pulse')}</g>`;
+  const gift = (x, y, s = 1, c = '#FF4D5E', r = '#FFC93C') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-14" width="44" height="34" rx="4" fill="${c}"/><rect x="-25" y="-22" width="50" height="12" rx="3" fill="${c}"/><rect x="-25" y="-22" width="50" height="5" rx="2.5" fill="#fff" opacity=".2"/><rect x="-4" y="-22" width="8" height="42" fill="${r}"/><path d="M0 -22 c-8 -14 -22 -8 -14 0 z M0 -22 c8 -14 22 -8 14 0 z" fill="${r}"/></g>`;
+  const firework = (x, y, c, d = 0, r = 30) => `<g transform="translate(${x} ${y})"><g class="a-firework" style="animation-delay:${d}s">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${(r * .3 * Math.cos(a)).toFixed(1)}" y1="${(r * .3 * Math.sin(a)).toFixed(1)}" x2="${(r * Math.cos(a)).toFixed(1)}" y2="${(r * Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${(r * 1.1 * Math.cos(a)).toFixed(1)}" cy="${(r * 1.1 * Math.sin(a)).toFixed(1)}" r="2" fill="${c}"/>`; }).join('')}</g></g>`;
+  const snowfall = (n = 16) => Array.from({ length: n }, (_, i) => `<circle class="a-snow" style="animation-delay:${(i * .29).toFixed(2)}s;animation-duration:${(3.4 + (i % 4) * .7).toFixed(1)}s" cx="${(i * 41) % 320}" cy="-6" r="${1.6 + i % 3}" fill="#fff"/>`).join('');
+  const santa = '<path d="M50 56 Q54 4 112 2 Q154 4 176 30 Q186 44 178 50 L166 54 Q164 38 150 30 Q160 44 168 56Z" fill="#E11D48"/><rect x="44" y="48" width="132" height="16" rx="8" fill="#fff"/><circle cx="176" cy="54" r="10" fill="#fff"/>';
+  const witch = '<ellipse cx="110" cy="44" rx="84" ry="12" fill="#2D1B69"/><path d="M62 44 Q90 -6 132 -40 Q140 -44 136 -34 Q120 0 158 44Z" fill="#3B2585"/><rect x="66" y="30" width="88" height="10" rx="4" fill="#F97316"/><rect x="102" y="28" width="16" height="14" rx="3" fill="#FDE047"/>';
+  const bunny = '<g><ellipse cx="80" cy="0" rx="13" ry="34" fill="#fff" stroke="#9DB4FF" stroke-width="3" transform="rotate(-12 80 0)"/><ellipse cx="80" cy="2" rx="6" ry="24" fill="#FFB3C7" transform="rotate(-12 80 2)"/><ellipse cx="140" cy="0" rx="13" ry="34" fill="#fff" stroke="#9DB4FF" stroke-width="3" transform="rotate(12 140 0)"/><ellipse cx="140" cy="2" rx="6" ry="24" fill="#FFB3C7" transform="rotate(12 140 2)"/></g>';
+  const vinok = `<g>${[56, 76, 96, 116, 136, 156].map((x, i) => `<circle cx="${x + 4}" cy="${44 - Math.abs(i - 2.5) * 3}" r="11" fill="${['#FF4D5E', '#FFC93C', '#2F6BFF', '#FF7EC7', '#FFC93C', '#FF4D5E'][i]}"/><circle cx="${x + 4}" cy="${44 - Math.abs(i - 2.5) * 3}" r="4" fill="#FDE047"/>`).join('')}<path d="M48 50 q-10 40 -4 80 M54 50 q-4 40 4 76" stroke="#2F6BFF" stroke-width="5" fill="none"/><path d="M172 50 q10 40 4 80 M166 50 q4 40 -4 76" stroke="#FFC93C" stroke-width="5" fill="none"/></g>`;
+  const egg = (x, y, s = 1, c1 = '#FF4D5E', c2 = '#FFC93C', cls = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><ellipse rx="16" ry="21" fill="${c1}"/><path d="M-16 -4 h32 M-15 6 h30" stroke="${c2}" stroke-width="4"/><path d="M-14 -4 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6" stroke="#fff" stroke-width="1.8" fill="none"/>${star(0, 15, 4, '#fff')}<path d="M-8 -14 q4 -4 8 -4" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/></g></g>`;
+  const tulip = (x, y, c = '#FF4D5E', h = 50) => `<g transform="translate(${x} ${y})"><path d="M0 0 V-${h}" stroke="#16A34A" stroke-width="4"/><path d="M0 -${h * .4} q-14 -6 -16 -18 q12 2 16 12z" fill="#22C55E"/><path d="M-10 -${h} q0 -18 10 -20 q10 2 10 20 q-4 8 -10 8 q-6 0 -10 -8z" fill="${c}"/><path d="M0 -${h + 20} q-4 10 0 22" stroke="#fff" stroke-width="2" opacity=".4" fill="none"/></g>`;
+  const sunflower = (x, y, s = 1, cls = 'a-sway') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 V60" stroke="#15803D" stroke-width="5"/><path d="M0 34 q16 -10 22 -2 q-10 8 -22 2z" fill="#22C55E"/><g class="${cls}">${Array.from({ length: 12 }, (_, i) => `<ellipse cx="0" cy="-14" rx="6" ry="13" fill="#FACC15" transform="rotate(${i * 30})"/>`).join('')}<circle r="11" fill="#78350F"/><circle r="6" fill="#92400E"/></g></g>`;
+  const flagUA = (x, y, cls = 'a-flagwave') => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 110}" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/><g class="${cls}"><path d="M${x + 2} ${y + 2} h60 v18 h-60z" fill="#0057B7"/><path d="M${x + 2} ${y + 20} h60 v18 h-60z" fill="#FFD700"/></g>`;
+  const leaf = (x, d, c) => `<g transform="translate(${x} -10)"><g class="a-leaf" style="animation-delay:${d}s"><path d="M0 0 q10 -10 18 0 q-8 10 -18 0z" fill="${c}"/><path d="M0 0 h18" stroke="#7A4A1F" stroke-width="1.2"/></g></g>`;
+  const cake = (x, y, n = 3) => `<g transform="translate(${x} ${y})"><rect x="-40" y="-26" width="80" height="34" rx="6" fill="#FF7EC7"/><rect x="-40" y="-26" width="80" height="10" rx="5" fill="#fff"/><path d="M-40 -16 q8 8 16 0 t16 0 t16 0 t16 0 t16 0" fill="#fff"/><rect x="-46" y="6" width="92" height="7" rx="3.5" fill="#E5E7EB"/>${Array.from({ length: n }, (_, i) => { const cx = -20 + i * 20; return `<rect x="${cx - 3}" y="-44" width="6" height="18" rx="2" fill="${['#3EC5FF', '#FFC93C', '#2ED3A0'][i % 3]}"/><g class="a-flame2"><path d="M${cx} -56 q6 6 0 12 q-6 -6 0 -12z" fill="#FFB020"/></g>`; }).join('')}</g>`;
+  const backpack = '<g><rect x="150" y="96" width="44" height="64" rx="12" fill="#FF4D5E"/><rect x="156" y="124" width="32" height="22" rx="6" fill="#E11D48"/><rect x="162" y="100" width="20" height="6" rx="3" fill="#fff" opacity=".4"/></g>';
+  const bell = (x, y) => `<g transform="translate(${x} ${y})"><g class="a-ring"><path d="M-16 10 q0 -28 16 -30 q16 2 16 30 l6 6 h-44z" fill="#FFC93C" stroke="#B45309" stroke-width="2.5"/><circle cx="0" cy="20" r="5" fill="#B45309"/><path d="M-8 -6 q2 -8 8 -10" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></g><path d="M0 -20 v-12" stroke="#B45309" stroke-width="4"/>${[0, 1].map(i => `<path class="a-wifi" style="animation-delay:${i * .3}s" d="M${24 + i * 8} -6 q6 10 0 20" stroke="#B45309" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+
+  const H = (id, title, bg, cat, body) => add(id, title, bg, body, cat);
+  // Хелловін
+  H('hw-pumpkin', 'Гарбуз-ліхтарик', 'halloween', 'halloween', () => `${moon(262, 46, 24, '#FDBA74')}${bat(70, 50, 0)}${bat(200, 30, .8)}${bat(120, 70, 1.6)}${ground('rgba(0,0,0,.25)')}${pumpkin(240, 200, 1.1, 'a-bob')}${bot({ x: 120, eyes: 'happy', mouth: 'grin', arms: 'hold', anim: 'a-bob', hat: witch, inner: pumpkin(110, 176, .9) })}`);
+  H('hw-ghost', 'Дружній привид', 'halloween', 'halloween', () => `${moon(60, 46, 20, '#FDE68A')}${web(320, 0, 70)}${ground('rgba(0,0,0,.25)')}${bot({ x: 110, eyes: 'wide', mouth: 'o', arms: 'shrug', anim: 'a-shake' })}${ghost(240, 110, 1.3)}${g('a-pop', txt(240, 52, 'Бу!', 22, '#fff'))}`);
+  H('hw-witch', 'Політ на мітлі', 'halloween', 'halloween', () => `${moon(220, 90, 52, '#FDE68A')}${bat(60, 40, .4)}${bat(280, 170, 1.2)}<g class="a-broom">${bot({ x: 160, y: 168, s: .45, eyes: 'happy', mouth: 'grin', arms: 'cheer', legs: 'sit', anim: '', shadow: false, hat: witch })}<path d="M70 176 L250 160" stroke="#92400E" stroke-width="7" stroke-linecap="round"/><path d="M250 160 l34 -14 l4 24 l2 14z" fill="#FBBF24"/></g>`);
+  H('hw-candy', 'Цукерки чи пустощі', 'halloween', 'halloween', () => `${ground('rgba(0,0,0,.25)')}<rect x="216" y="70" width="80" height="150" rx="6" fill="#7C2D12"/><circle cx="282" cy="150" r="4" fill="#FDE047"/>${pumpkin(250, 214, .6)}${[0, 1, 2, 3].map(i => candy(140 + i * 8, 40, ['#FF5A8A', '#3EC5FF', '#FFC93C', '#2ED3A0'][i], 'a-candyfall').replace('class="a-candyfall"', `class="a-candyfall" style="animation-delay:${i * .5}s"`)).join('')}${bot({ x: 130, eyes: 'love', mouth: 'grin', arms: 'hold', anim: 'a-bob', inner: '<path d="M78 158 h64 l-8 36 h-48z" fill="#F97316"/><path d="M86 166 l8 -6 l8 6 M118 166 l8 -6 l8 6 M92 180 q18 10 36 0" stroke="#7C2D12" stroke-width="3" fill="none"/>' })}`);
+  H('hw-spider', 'Павучок у кутку', 'halloween', 'halloween', () => `${web(0, 0, 90)}<line x1="230" y1="0" x2="230" y2="90" stroke="#fff" stroke-width="1.5" class="a-bobline"/><g class="a-dangle"><circle cx="230" cy="96" r="12" fill="#1F1235"/><circle cx="226" cy="94" r="2.5" fill="#fff"/><circle cx="234" cy="94" r="2.5" fill="#fff"/><path d="M218 92 l-10 -6 M218 98 l-10 2 M242 92 l10 -6 M242 98 l10 2 M220 104 l-8 8 M240 104 l8 8" stroke="#1F1235" stroke-width="2.5" stroke-linecap="round"/></g>${ground('rgba(0,0,0,.25)')}${bot({ x: 130, eyes: 'up', mouth: 'wavy', arms: 'holdR', anim: 'a-sway', inner: '<rect x="176" y="164" width="30" height="16" rx="5" fill="#374151"/><path d="M206 164 l60 -40 v70z" fill="#FDE68A" opacity=".35"/>' })}`);
+  // Святий Миколай / Новий рік / Різдво
+  H('ny-tree', 'Прикрашає ялинку', 'xmas', 'newyear', () => `${snowfall(14)}<rect x="0" y="200" width="320" height="40" fill="#E0ECFF"/>${xtree(222, 130, 1.1)}${gift(286, 210, .6)}${bot({ x: 100, eyes: 'happy', mouth: 'grin', arms: 'point', anim: 'a-bob', hat: santa })}`);
+  H('ny-gift', 'Відкриває подарунок', 'xmas', 'newyear', () => `${snowfall(10)}${confetti()}<rect x="0" y="200" width="320" height="40" fill="#E0ECFF"/>${bot({ x: 130, eyes: 'star', mouth: 'grin', arms: 'cheer', anim: 'a-jump', hat: santa })}${g('a-jump', gift(240, 196, 1.2, '#2F6BFF', '#FFC93C'))}${sparkles([[220, 120, 8], [270, 140, 7], [250, 100, 6]])}`);
+  H('ny-fireworks', 'Новорічний салют', 'xmas', 'newyear', () => `${starsBg(16)}${firework(70, 60, '#FFC93C', 0)}${firework(250, 50, '#FF7EC7', .7, 36)}${firework(170, 30, '#3EC5FF', 1.4, 26)}<path d="M0 200 h30 v-40 h24 v40 h20 v-60 h30 v60 h24 v-30 h26 v30 h30 v-50 h28 v50 h24 v-36 h24 v36 h20 v-46 h20 v86 H0z" fill="#0B1640"/>${[[40, 180], [92, 160], [150, 180], [214, 170], [262, 180]].map(([x, y]) => `<rect x="${x}" y="${y}" width="6" height="6" fill="#FDE047"/>`).join('')}${bot({ x: 160, y: 236, s: .45, eyes: 'happy', mouth: 'grin', arms: 'cheer', anim: 'a-jump' })}`);
+  H('ny-santa', 'Брік-Миколай', 'xmas', 'newyear', () => `${snowfall(16)}<rect x="0" y="200" width="320" height="40" fill="#E0ECFF"/>${bot({ x: 140, eyes: 'happy', mouth: 'smile', arms: 'wave', anim: 'a-bob', hat: santa, inner: '<path d="M70 150 q40 40 80 0 q-10 46 -40 50 q-30 -4 -40 -50z" fill="#fff"/>' })}<g transform="translate(240 200)"><path d="M-34 0 q-6 -60 34 -64 q40 4 34 64z" fill="#B91C1C"/><path d="M-10 -62 q10 -10 20 0" stroke="#FFC93C" stroke-width="5" fill="none"/>${gift(-6, -64, .5, '#2ED3A0')}</g>`);
+  H('ny-clock', 'Опівночі!', 'xmas', 'newyear', () => `${starsBg(12)}${confetti()}<g transform="translate(230 100)"><circle r="54" fill="#fff" stroke="#FFC93C" stroke-width="7"/>${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-44" x2="0" y2="${i % 3 ? -40 : -36}" stroke="#1F2937" stroke-width="3" transform="rotate(${i * 30})"/>`).join('')}<line x1="0" y1="0" x2="0" y2="-36" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/><g class="a-tickhand"><line x1="0" y1="0" x2="0" y2="-28" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/></g><circle r="5" fill="#1F2937"/></g>${g('a-pop', txt(230, 190, 'З Новим роком!', 18, '#FFC93C'))}${bot({ x: 96, eyes: 'star', mouth: 'grin', arms: 'cheer', anim: 'a-jump', hat: '<polygon points="96,40 120,-14 144,40" fill="#FFC93C"/><circle cx="120" cy="-16" r="8" fill="#FF4D5E"/>' })}`);
+  H('ny-cocoa', 'Какао біля вікна', 'xmas', 'newyear', () => `<rect x="170" y="30" width="130" height="120" rx="10" fill="#0F2A5C" stroke="#fff" stroke-width="8"/><path d="M235 30 v120 M170 90 h130" stroke="#fff" stroke-width="6"/><svg x="174" y="34" width="122" height="112" overflow="hidden">${Array.from({ length: 10 }, (_, i) => `<circle class="a-snow" style="animation-delay:${(i * .4).toFixed(1)}s" cx="${(i * 13) % 122}" cy="-4" r="${1.5 + i % 2}" fill="#fff"/>`).join('')}</svg><rect x="160" y="150" width="150" height="12" rx="6" fill="#fff"/>${desk(200, '#8B5A2B')}${bot({ x: 100, y: 214, eyes: 'closed', mouth: 'smile', arms: 'hold', anim: 'a-breath', hat: '<path d="M52 56 Q54 6 110 4 Q166 6 168 56Z" fill="#2ED3A0"/><rect x="46" y="48" width="128" height="16" rx="8" fill="#fff"/><circle cx="110" cy="2" r="11" fill="#fff"/>', inner: '<g transform="translate(110 178)"><path d="M-16 -18 h32 v20 a8 8 0 0 1 -8 8 h-16 a8 8 0 0 1 -8 -8z" fill="#E11D48"/><ellipse cx="0" cy="-18" rx="16" ry="4" fill="#7A3E1A"/><circle cx="-5" cy="-20" r="3" fill="#fff"/><circle cx="4" cy="-21" r="3.5" fill="#fff"/></g>' })}`);
+  H('ny-snowman', 'Ліпить сніговика', 'snow', 'newyear', () => `${snowfall(14)}<ellipse cx="160" cy="232" rx="180" ry="24" fill="#fff"/><g transform="translate(236 190)"><circle r="30" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><circle cy="-44" r="22" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><circle cx="-7" cy="-48" r="2.5" fill="#1F2937"/><circle cx="7" cy="-48" r="2.5" fill="#1F2937"/><path d="M0 -44 l14 3 l-14 3z" fill="#F97316"/><rect x="-16" y="-80" width="32" height="18" rx="3" fill="#1F2937"/><rect x="-22" y="-64" width="44" height="5" rx="2" fill="#1F2937"/><path d="M-20 -26 q20 8 40 0" stroke="#E11D48" stroke-width="7" fill="none"/></g>${bot({ x: 110, eyes: 'happy', mouth: 'grin', arms: 'point', anim: 'a-bob', hat: santa })}`);
+  H('ny-carol', 'Щедрує зі зіркою', 'xmas', 'newyear', () => `${starsBg(16)}<rect x="0" y="200" width="320" height="40" fill="#E0ECFF"/>${snowfall(8)}<line x1="214" y1="70" x2="214" y2="200" stroke="#92400E" stroke-width="5"/><g transform="translate(214 64)"><g class="a-spin">${star(0, 0, 30, '#FFC93C')}${star(0, 0, 16, '#FF4D5E')}</g><circle r="6" fill="#fff"/></g>${note(270, 120, 0)}${note(250, 90, .8)}${note(80, 80, 1.5)}${bot({ x: 130, eyes: 'closed', mouth: 'o', arms: 'holdR', anim: 'a-groove', hat: santa })}`);
+  H('ny-mykolai', 'Подарунок під подушкою', 'night', 'newyear', () => `${starsBg(10)}${moon(270, 40, 18)}<rect x="30" y="170" width="260" height="40" rx="10" fill="#9B6CFF"/><rect x="40" y="150" width="90" height="30" rx="14" fill="#fff"/>${bot({ x: 160, y: 196, eyes: 'closed', mouth: 'smile', arms: 'down', anim: 'a-breath', hat: '<path d="M52 56 Q54 6 110 4 Q166 6 168 56Z" fill="#3EC5FF"/><circle cx="110" cy="2" r="11" fill="#fff"/>' })}${g('a-popLate', gift(84, 150, .55, '#FF4D5E'))}${zzz(214, 90)}`);
+  // День святого Валентина
+  H('vd-heart', 'Кулька-серце', 'love', 'valentine', () => `${floatUp([[50, 200, heart(0, 0, 1.4, '#FF5A8A')], [280, 190, heart(0, 0, 1.1, '#FF7EC7')], [240, 210, heart(0, 0, .8, '#FF5A8A')], [90, 210, heart(0, 0, .9, '#FF7EC7')]])}${ground('rgba(255,90,138,.15)')}<g class="a-hover"><line x1="222" y1="70" x2="200" y2="150" stroke="#64748B" stroke-width="1.5"/>${heart(222, 50, 3, '#FF4D5E')}</g>${bot({ x: 140, eyes: 'love', mouth: 'grin', arms: 'up1', anim: 'a-bob', blush: true })}`);
+  H('vd-card', 'Пише валентинку', 'love', 'valentine', () => `${desk(200, '#C68A54')}<g transform="translate(220 170) rotate(-6)"><rect x="-40" y="-30" width="80" height="54" rx="6" fill="#fff" stroke="#FF7EC7" stroke-width="3"/>${heart(0, -6, 1.6, '#FF4D5E', 'a-pulse')}</g>${bot({ x: 110, y: 214, eyes: 'happy', mouth: 'smile', arms: 'type', anim: 'a-sway', blush: true })}${floatUp([[250, 110, heart(0, 0, .8, '#FF5A8A')], [270, 90, heart(0, 0, .6, '#FF7EC7')]])}`);
+  // 8 Березня
+  H('m8-flowers', 'Тюльпани до 8 Березня', 'spring', 'march8', () => `${ground('rgba(34,197,94,.18)')}${[0, 1, 2, 3, 4].map(i => tulip(196 + i * 22, 222, ['#FF4D5E', '#FF7EC7', '#FFC93C', '#9B6CFF', '#FF4D5E'][i], 46 + (i % 2) * 14)).join('')}${bot({ x: 110, eyes: 'happy', mouth: 'grin', arms: 'hold', anim: 'a-bob', blush: true, inner: `<g transform="translate(110 196) scale(.8)">${tulip(-10, 0, '#FF4D5E', 40)}${tulip(0, 0, '#FFC93C', 50)}${tulip(10, 0, '#FF7EC7', 42)}</g>` })}${sparkles([[60, 60, 7], [250, 50, 8]], '#FF7EC7')}`);
+  // Великдень
+  H('ea-pysanka', 'Розписує писанку', 'spring', 'easter', () => `${desk(200, '#C68A54')}${egg(236, 168, 1.6, '#FFC93C', '#FF4D5E', 'a-spinY')}${egg(286, 186, .8, '#2F6BFF', '#FFC93C')}${egg(196, 188, .7, '#2ED3A0', '#fff')}${bot({ x: 104, y: 214, eyes: 'focus', mouth: 'tongue', arms: 'point', anim: 'a-sway' })}<g class="a-brush"><rect x="176" y="118" width="7" height="40" rx="3" fill="#B45309" transform="rotate(40 180 138)"/></g>`);
+  H('ea-bunny', 'Великодній кошик', 'spring', 'easter', () => `${ground('rgba(34,197,94,.2)')}${[0, 1, 2, 3, 4, 5].map(i => tulip(10 + i * 56, 230, ['#FFC93C', '#FF7EC7', '#fff'][i % 3], 22)).join('')}<g transform="translate(236 200)"><path d="M-44 -10 h88 l-10 40 h-68z" fill="#B45309"/><path d="M-44 -10 q44 -60 88 0" stroke="#92400E" stroke-width="5" fill="none"/>${egg(-24, -16, .7, '#FF4D5E', '#FFC93C')}${egg(0, -20, .75, '#2F6BFF', '#fff')}${egg(24, -16, .7, '#2ED3A0', '#FFC93C')}<path d="M-44 4 h88 M-40 18 h80" stroke="#92400E" stroke-width="2"/></g>${bot({ x: 110, eyes: 'happy', mouth: 'grin', arms: 'wave', anim: 'a-hop', hat: bunny })}`);
+  // День Незалежності України
+  H('ua-flag', 'З прапором України', 'ua', 'ukraine', () => `<rect x="0" y="170" width="320" height="70" fill="#FACC15"/>${[0, 1, 2, 3, 4, 5].map(i => sunflower(14 + i * 60, 176 + (i % 2) * 8, .55 + (i % 2) * .1)).join('')}${flagUA(232, 50)}${bot({ x: 130, y: 214, eyes: 'happy', mouth: 'grin', arms: 'cheer', anim: 'a-jump', hat: vinok })}`);
+  H('ua-sunflower', 'Соняшникове поле', 'ua', 'ukraine', () => `<rect x="0" y="160" width="320" height="80" fill="#FACC15"/>${[0, 1, 2, 3, 4].map(i => sunflower(30 + i * 66, 150 + (i % 2) * 14, .8)).join('')}${bot({ x: 160, y: 226, eyes: 'closed', mouth: 'smile', arms: 'shrug', anim: 'a-breath', hat: vinok })}${g('a-drift', '<path d="M40 50 q8 -8 16 0 q8 -8 16 0" stroke="#1E3A8A" stroke-width="3" fill="none"/><path d="M240 40 q6 -6 12 0 q6 -6 12 0" stroke="#1E3A8A" stroke-width="3" fill="none"/>')}`);
+  // 1 вересня, День учителя
+  H('sch-bell', 'Перший дзвоник', 'autumn', 'school', () => `${[0, 1, 2, 3, 4].map(i => leaf(30 + i * 64, i * .7, ['#F97316', '#FACC15', '#DC2626'][i % 3])).join('')}${ground('rgba(180,83,9,.15)')}${bot({ x: 120, eyes: 'happy', mouth: 'grin', arms: 'up1', anim: 'a-bob', inner: backpack })}${bell(230, 90)}${g('a-pop', txt(230, 170, '1 вересня', 18, '#B45309'))}`);
+  H('sch-teacher', 'День учителя', 'autumn', 'school', () => `${[0, 1, 2, 3].map(i => leaf(50 + i * 70, i * .9, ['#F97316', '#FACC15', '#DC2626'][i % 3])).join('')}<rect x="180" y="40" width="130" height="90" rx="8" fill="#14532D" stroke="#B45309" stroke-width="6"/>${txt(245, 92, 'Дякуємо!', 18, '#fff', 'a-chalk')}${ground('rgba(180,83,9,.15)')}${bot({ x: 110, eyes: 'happy', mouth: 'grin', arms: 'hold', anim: 'a-bob', blush: true, inner: `<g transform="translate(110 194) scale(.8)">${tulip(-12, 0, '#FF4D5E', 40)}${tulip(0, 0, '#FFC93C', 50)}${tulip(12, 0, '#9B6CFF', 42)}</g><g transform="translate(150 170)"><circle r="9" fill="#DC2626"/><path d="M0 -9 q2 -6 6 -7" stroke="#4D7C0F" stroke-width="2.5" fill="none"/></g>` })}`);
+  // День народження
+  H('bd-cake', 'День народження', 'sunset', 'birthday', () => `${confetti()}<path d="M0 30 Q80 60 160 30 T320 30" stroke="#fff" stroke-width="2" fill="none"/>${[20, 70, 120, 170, 220, 270].map((x, i) => `<path d="M${x} ${36 + (i % 2) * 4} l12 22 l12 -22z" fill="${['#FF4D5E', '#FFC93C', '#3EC5FF', '#2ED3A0', '#9B6CFF', '#FF7EC7'][i]}"/>`).join('')}${desk(196, '#C68A54')}${cake(236, 186)}${bot({ x: 104, y: 210, eyes: 'star', mouth: 'grin', arms: 'cheer', anim: 'a-jump', hat: '<polygon points="96,40 120,-14 144,40" fill="#3EC5FF"/><circle cx="120" cy="-16" r="8" fill="#FFC93C"/><path d="M104 22 h32" stroke="#FFC93C" stroke-width="5"/>' })}`);
+  // Пори року
+  H('se-summer', 'Літні канікули', 'summer', 'summer', () => `<circle cx="270" cy="50" r="28" fill="#FFC93C"/><g class="a-spin" style="transform-box:view-box;transform-origin:270px 50px">${Array.from({ length: 8 }, (_, i) => `<line x1="270" y1="12" x2="270" y2="2" stroke="#FFC93C" stroke-width="4" stroke-linecap="round" transform="rotate(${i * 45} 270 50)"/>`).join('')}</g><rect x="0" y="176" width="320" height="64" fill="#FDE68A"/><path d="M0 176 q40 -10 80 0 t80 0 t80 0 t80 0" fill="#38BDF8"/><g class="a-bounce"><circle cx="230" cy="190" r="18" fill="#fff"/><path d="M212 190 a18 18 0 0 1 36 0z" fill="#FF4D5E"/><path d="M230 172 v36" stroke="#3EC5FF" stroke-width="5"/></g>${bot({ x: 120, y: 214, eyes: 'cool', mouth: 'grin', arms: 'wave', anim: 'a-bob' })}`);
+  H('se-autumn', 'Осінній листопад', 'autumn', 'autumn', () => `${[0, 1, 2, 3, 4, 5].map(i => leaf(20 + i * 54, i * .6, ['#F97316', '#FACC15', '#DC2626', '#B45309'][i % 4])).join('')}${ground('rgba(180,83,9,.2)')}<g transform="translate(234 220)">${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${-30 + i * 15}" cy="0" rx="12" ry="5" fill="${['#F97316', '#FACC15', '#DC2626'][i % 3]}"/>`).join('')}</g>${bot({ x: 130, eyes: 'happy', mouth: 'smile', arms: 'holdR', anim: 'a-sway', inner: '<line x1="188" y1="178" x2="188" y2="60" stroke="#475569" stroke-width="4"/><path d="M140 70 Q188 20 236 70 Z" fill="#FF4D5E"/><path d="M140 70 q12 -8 24 0 q12 -8 24 0 q12 -8 24 0 q12 -8 24 0" fill="#E11D48"/>' })}`);
+  H('se-spring', 'Весна прийшла', 'spring', 'spring', () => `${ground('rgba(34,197,94,.2)')}${[0, 1, 2, 3, 4, 5, 6].map(i => tulip(12 + i * 48, 232, ['#FF4D5E', '#FFC93C', '#FF7EC7', '#9B6CFF'][i % 4], 26 + (i % 3) * 8)).join('')}<g class="a-flyacross"><path d="M0 0 q8 -10 16 0 q8 -10 16 0" stroke="#1E3A8A" stroke-width="3" fill="none" transform="translate(0 50)"/></g><g transform="translate(250 70)"><g class="a-float2"><path d="M0 0 q-14 -16 -20 0 q6 14 20 0 q14 -16 20 0 q-6 14 -20 0z" fill="#FF7EC7"/><line x1="0" y1="-6" x2="0" y2="10" stroke="#1F2937" stroke-width="2.5"/></g></g>${bot({ x: 130, eyes: 'happy', mouth: 'grin', arms: 'cheer', anim: 'a-bob' })}`);
+  H('se-winter', 'Зимові санчата', 'snow', 'winter', () => `${snowfall(16)}<path d="M0 240 V180 Q160 120 320 200 V240z" fill="#fff"/><g class="a-sled">${bot({ x: 150, y: 168, s: .45, eyes: 'happy', mouth: 'grin', arms: 'cheer', legs: 'sit', anim: '', shadow: false, hat: '<path d="M52 56 Q54 6 110 4 Q166 6 168 56Z" fill="#3EC5FF"/><rect x="46" y="48" width="128" height="16" rx="8" fill="#fff"/><circle cx="110" cy="2" r="11" fill="#fff"/>' })}<path d="M104 172 h100 q14 0 16 -12" stroke="#B91C1C" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M100 182 h110 q14 0 18 -12" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/></g>`);
+
   // ── Рендер ──
   const byId = Object.fromEntries(S.map(s => [s.id, s]));
   const cache = {};
   let uid = 0;
+
+  // Спільні градієнти (один раз на сторінку), щоб маскот мав об'єм і відблиски
+  function ensureDefs() {
+    if (typeof document === 'undefined' || document.getElementById('rs-scene-defs')) return;
+    const d = document.createElement('div');
+    d.innerHTML = `<svg id="rs-scene-defs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+      <linearGradient id="rsBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F3F6FF"/><stop offset="1" stop-color="#DCE5FF"/></linearGradient>
+      <linearGradient id="rsStud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6E0FF"/></linearGradient>
+      <radialGradient id="rsFace" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3D74FF"/><stop offset=".55" stop-color="#0A44DC"/><stop offset="1" stop-color="#0733A8"/></radialGradient>
+      <radialGradient id="rsVignette" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+      <radialGradient id="rsSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF7C2"/><stop offset="1" stop-color="#FFF7C2" stop-opacity="0"/></radialGradient>
+    </defs></svg>`;
+    document.body.appendChild(d.firstChild);
+  }
+  const DEFS = `<linearGradient id="rsBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F3F6FF"/><stop offset="1" stop-color="#DCE5FF"/></linearGradient><linearGradient id="rsStud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6E0FF"/></linearGradient><radialGradient id="rsFace" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3D74FF"/><stop offset=".55" stop-color="#0A44DC"/><stop offset="1" stop-color="#0733A8"/></radialGradient><radialGradient id="rsVignette" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient><radialGradient id="rsSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF7C2"/><stop offset="1" stop-color="#FFF7C2" stop-opacity="0"/></radialGradient>`;
+
+  // Тематичний шар фону: дрібні деталі, що оживляють сцену
+  function decor(bg) {
+    const hills = (c1, c2) => `<path d="M0 190 Q60 150 120 176 T240 168 T320 160 V240 H0z" fill="${c1}"/><path d="M0 206 Q80 176 170 198 T320 190 V240 H0z" fill="${c2}"/>`;
+    const floor = c => `<rect x="0" y="206" width="320" height="34" fill="${c}"/><path d="M0 206 H320" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+    const shelf = (x, y) => `<rect x="${x}" y="${y}" width="70" height="5" rx="2" fill="#B98A5A" opacity=".55"/><rect x="${x + 6}" y="${y - 18}" width="10" height="18" rx="2" fill="#3EC5FF" opacity=".45"/><rect x="${x + 18}" y="${y - 24}" width="8" height="24" rx="2" fill="#FF7EC7" opacity=".45"/><rect x="${x + 28}" y="${y - 14}" width="14" height="14" rx="2" fill="#FFC93C" opacity=".45"/><circle cx="${x + 56}" cy="${y - 9}" r="8" fill="#2ED3A0" opacity=".45"/>`;
+    const dots = (c, n = 12) => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 67) % 320}" cy="${(i * 37) % 190}" r="${2 + (i % 3)}" fill="${c}" opacity=".35"/>`).join('');
+    switch (bg) {
+      case 'sky': return `<circle cx="40" cy="36" r="40" fill="url(#rsSun)"/>${cloud(250, 40, .7, '#fff', 'a-drift')}${hills('#CDEBFF', '#B5DCFA')}`;
+      case 'grass': return `${cloud(60, 34, .6, '#fff', 'a-drift')}${hills('#BDEBA6', '#A6E08A')}${[30, 90, 150, 290].map((x, i) => `<circle cx="${x}" cy="${222 - (i % 2) * 6}" r="3" fill="${['#FF7EC7', '#FFC93C', '#fff', '#FF5A5F'][i]}"/>`).join('')}`;
+      case 'mint': return `${dots('#fff', 10)}${floor('#A9E9CF')}<circle cx="300" cy="30" r="40" fill="#fff" opacity=".25"/>`;
+      case 'lav': return `${dots('#fff', 14)}<path d="M20 40 l10 -18 l10 18z M280 150 l8 -14 l8 14z" fill="#fff" opacity=".35"/>${floor('#C9BCFA')}`;
+      case 'peach': return `<rect x="22" y="26" width="66" height="70" rx="6" fill="#FFF8F0" stroke="#F3C3A0" stroke-width="5"/><path d="M55 26 v70 M22 61 h66" stroke="#F3C3A0" stroke-width="4"/><path d="M14 22 q20 40 0 80" stroke="#FF8A3D" stroke-width="8" fill="none" opacity=".5"/>${floor('#F6C8A4')}`;
+      case 'sun': return `<g class="a-spin" style="transform-box:view-box;transform-origin:160px 80px;animation-duration:40s" opacity=".18">${Array.from({ length: 12 }, (_, i) => `<path d="M160 80 L${(160 + 300 * Math.cos(i * Math.PI / 6)).toFixed(0)} ${(80 + 300 * Math.sin(i * Math.PI / 6)).toFixed(0)} L${(160 + 300 * Math.cos(i * Math.PI / 6 + .18)).toFixed(0)} ${(80 + 300 * Math.sin(i * Math.PI / 6 + .18)).toFixed(0)}z" fill="#fff"/>`).join('')}</g>${floor('#FFE07A')}`;
+      case 'pink': return `${dots('#fff', 16)}${floor('#FFB8D6')}`;
+      case 'night': return `${moon(282, 34, 16)}<path d="M0 206 h24 v-26 h20 v26 h18 v-40 h26 v40 h20 v-20 h22 v20 h30 v-34 h22 v34 h20 v-24 h22 v24 h26 v-30 h22 v30 h28 V240 H0z" fill="#16133A" opacity=".8"/>`;
+      case 'space': return `<circle cx="40" cy="190" r="70" fill="#7C3AED" opacity=".25"/><circle cx="290" cy="40" r="60" fill="#3EC5FF" opacity=".18"/><circle cx="60" cy="40" r="10" fill="#FDBA74"/><path d="M44 44 q16 -6 32 -2" stroke="#FB923C" stroke-width="2" fill="none"/>`;
+      case 'lab': return `${shelf(14, 70)}${shelf(236, 52)}<rect x="0" y="206" width="320" height="34" fill="#9FDCEB"/><path d="M0 206 H320" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+      case 'snow': return `${hills('#FFFFFF', '#EAF2FF')}<g fill="#1F7A4D" opacity=".7"><path d="M24 196 l12 -26 l12 26z M40 200 l10 -22 l10 22z"/><path d="M276 190 l12 -28 l12 28z"/></g>`;
+      case 'sunset': return `<circle cx="160" cy="210" r="90" fill="#FFB86B" opacity=".35"/>${g('a-drift', '<path d="M60 50 q6 -6 12 0 q6 -6 12 0" stroke="#7C2D12" stroke-width="2.5" fill="none" opacity=".6"/><path d="M220 36 q5 -5 10 0 q5 -5 10 0" stroke="#7C2D12" stroke-width="2.5" fill="none" opacity=".6"/>')}`;
+      case 'halloween': return `${starsBg(10)}<path d="M0 220 Q60 196 120 212 T240 206 T320 214 V240 H0z" fill="#1F1235"/><path d="M30 214 v-30 M30 196 l-10 -8 M30 200 l12 -10" stroke="#1F1235" stroke-width="4" stroke-linecap="round"/>`;
+      case 'xmas': return `${starsBg(14)}${snowfall(8)}`;
+      case 'love': return `${[[30, 40], [290, 60], [60, 160], [270, 180]].map(([x, y]) => heart(x, y, .7, '#fff')).join('')}`;
+      case 'ua': return `<circle cx="50" cy="40" r="44" fill="url(#rsSun)"/>${cloud(240, 40, .6, '#fff', 'a-drift')}`;
+      case 'autumn': return `${hills('#FFD7A0', '#F7B96B')}<circle cx="270" cy="40" r="30" fill="url(#rsSun)"/>`;
+      case 'spring': return `${cloud(70, 40, .6, '#fff', 'a-drift')}${hills('#C5F2C8', '#A9E8AE')}`;
+      case 'summer': return `<circle cx="270" cy="50" r="60" fill="url(#rsSun)"/>`;
+    }
+    return '';
+  }
+
   function svg(id, opts = {}) {
     const sc = byId[id] || S[0];
-    if (!cache[sc.id]) cache[sc.id] = sc.body();
+    if (!cache[sc.id]) cache[sc.id] = decor(sc.bg) + sc.body();
     const [c1, c2] = BG[sc.bg] || BG.sky;
     const gid = 'scg' + (++uid);
     return `<svg class="scene-svg ${opts.cls || ''}" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${sc.title}">
-      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="${gid}c"><rect width="320" height="240" rx="22"/></clipPath></defs>
-      <g clip-path="url(#${gid}c)"><rect width="320" height="240" fill="url(#${gid})"/>${cache[sc.id]}</g></svg>`;
+      <defs>${DEFS}<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="${gid}c"><rect width="320" height="240" rx="22"/></clipPath></defs>
+      <g clip-path="url(#${gid}c)"><rect width="320" height="240" fill="url(#${gid})"/>${cache[sc.id]}<rect width="320" height="240" fill="url(#rsVignette)"/></g></svg>`;
   }
-  // стабільний «випадковий» вибір сцени за id питання
-  function pick(seed) {
+
+  // ── Теми (свята й пори року) ──
+  const CATS = [
+    { id: 'study', name: 'Навчання' }, { id: 'halloween', name: 'Хелловін' }, { id: 'newyear', name: 'Новий рік і Різдво' },
+    { id: 'valentine', name: 'День Валентина' }, { id: 'march8', name: '8 Березня' }, { id: 'easter', name: 'Великдень' },
+    { id: 'ukraine', name: 'День Незалежності' }, { id: 'school', name: '1 вересня і День учителя' }, { id: 'birthday', name: 'День народження' },
+    { id: 'winter', name: 'Зима' }, { id: 'spring', name: 'Весна' }, { id: 'summer', name: 'Літо' }, { id: 'autumn', name: 'Осінь' },
+  ];
+  // Православний (новоюліанський для дати Великодня) Великдень за алгоритмом Мееуса
+  function orthodoxEaster(y) {
+    const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    const month = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+    const dt = new Date(y, month - 1, day); dt.setDate(dt.getDate() + 13); return dt;
+  }
+  function activeThemes(date = new Date()) {
+    const y = date.getFullYear(), md = (date.getMonth() + 1) * 100 + date.getDate();
+    const inR = (a, b) => (a <= b ? md >= a && md <= b : md >= a || md <= b);
+    const out = [];
+    if (inR(1020, 1101)) out.push('halloween');
+    if (inR(1201, 1231) || inR(101, 114)) out.push('newyear');
+    if (inR(207, 215)) out.push('valentine');
+    if (inR(303, 309)) out.push('march8');
+    const ea = orthodoxEaster(y), diff = (date - ea) / 864e5;
+    if (diff >= -10 && diff <= 3) out.push('easter');
+    if (inR(818, 825)) out.push('ukraine');
+    if (inR(828, 907) || inR(928, 1006)) out.push('school');
+    const season = md >= 1201 || md < 301 ? 'winter' : md < 601 ? 'spring' : md < 901 ? 'summer' : 'autumn';
+    return { holidays: out, season };
+  }
+  function hash(seed) {
     let h = 2166136261;
     for (const ch of String(seed || Math.random())) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-    return S[Math.abs(h) % S.length].id;
+    return Math.abs(h);
   }
-  global.Scenes = { svg, pick, list: S.map(s => ({ id: s.id, title: s.title })), bot, has: id => !!byId[id] };
+  const ofCat = c => S.filter(s => s.cat === c);
+  // стабільний «випадковий» вибір сцени за id питання з урахуванням теми квізу
+  // theme: 'auto' (свята за датою) | 'none' (лише навчальні) | id категорії
+  function pick(seed, theme = 'auto', date) {
+    const h = hash(seed);
+    let pool = ofCat('study');
+    if (theme && theme !== 'auto' && theme !== 'none') { const p = ofCat(theme); if (p.length) pool = p; }
+    else if (theme === 'auto' || !theme) {
+      const act = activeThemes(date);
+      const roll = (h >> 7) % 100;
+      if (act.holidays.length && roll < 55) pool = act.holidays.flatMap(ofCat);
+      else if (roll < 70) { const p = ofCat(act.season); if (p.length) pool = p.concat(ofCat('study').slice(0, 8)); }
+    }
+    return pool[h % pool.length].id;
+  }
+  global.Scenes = { svg, pick, list: S.map(s => ({ id: s.id, title: s.title, cat: s.cat })), CATS, activeThemes, bot, has: id => !!byId[id] };
 })(window);

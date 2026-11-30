@@ -83,7 +83,8 @@
         <div><label class="lbl">Вік</label><input class="input" id="ed-age" maxlength="40" placeholder="10–12 років"></div>
         <div><label class="lbl">№ у курсі</label><input class="input" id="ed-qorder" type="number" min="0" max="999"></div>
       </div>
-      <div style="margin-top:12px"><label class="lbl">Опис (необов'язково)</label><input class="input" id="ed-desc" maxlength="400"></div>
+      <div class="ed-row2"><div class="grow"><label class="lbl">Опис (необов'язково)</label><input class="input" id="ed-desc" maxlength="400"></div>
+        <div style="min-width:260px"><label class="lbl">Тематичні анімації</label><select class="select" id="ed-theme"></select></div></div>
       <div class="row wrap" style="margin-top:12px">
         <button class="btn btn-sm btn-ghost" id="ed-apply-time"><i data-ic="timer"></i> Застосувати час до всіх питань</button>
         <span class="hint" id="ed-topics"></span>
@@ -114,6 +115,7 @@
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/icons.js"></script>
+<script src="/js/music.js"></script>
 <script src="/js/fx.js"></script>
 <script src="/js/avatar.js"></script>
 <script src="/js/art.js"></script>
