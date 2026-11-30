@@ -2,15 +2,16 @@
 (() => {
   const { $, $$, esc, ANSWER_STYLE, TYPE_LABEL, toast } = FX;
   const DIRS = {
-    '3d': { name: '3D-графіка', e: '🧊' }, robotics: { name: 'Робототехніка', e: '🤖' },
-    programming: { name: 'Програмування', e: '💻' }, other: { name: 'Інше', e: '🚀' },
+    '3d': { name: '3D-графіка', ic: 'cube' }, robotics: { name: 'Робототехніка', ic: 'robot' },
+    programming: { name: 'Програмування', ic: 'code' }, other: { name: 'Інше', ic: 'rocket' },
   };
   const TOPIC_TAGS = {
     '3d': ['Інтерфейс Blender', 'Гарячі клавіші', 'Моделювання', 'Модифікатори', 'Матеріали і текстури', 'UV-розгортка', 'Освітлення', 'Рендер', 'Анімація', 'Частинки'],
     robotics: ['Датчики', 'Мотори і сервоприводи', 'Arduino', 'Електроніка', 'Механіка і передачі', 'Історія роботів', 'Роботи в космосі'],
     programming: ['Алгоритми', 'Scratch', 'Python', 'Змінні', 'Цикли', 'Умови', 'Інформатика', 'Історія IT'],
   };
-  const TYPE_NAMES = { quiz: '🎯 Одна відповідь', truefalse: '⚖️ Правда / неправда', multi: '✅ Кілька відповідей', order: '🔢 Розстав по порядку', input: '⌨️ Вписати відповідь' };
+  const TYPE_NAMES = { quiz: 'Одна відповідь', truefalse: 'Правда / неправда', multi: 'Кілька відповідей', order: 'Розстав по порядку', input: 'Вписати відповідь' };
+  const TYPE_IC = { quiz: 'target', truefalse: 'scale', multi: 'checks', order: 'sort', input: 'keyboard' };
 
   let token = localStorage.getItem('rs-admin-token');
   let aiOn = false;
@@ -45,9 +46,9 @@
     const h = location.hash.replace(/^#\/?/, '');
     if (!token) { view('v-login'); setTimeout(() => $('#lg-login').focus(), 50); return; }
     try { const me = await api('/api/me'); aiOn = me.ai; aiName = me.aiName || ''; } catch (_) { return; }
-    const [page, id, mode, teams] = h.split('/');
+    const [page, id, mode, teams, minutes] = h.split('/');
     if (page === 'edit' && id) return openEditor(id);
-    if (page === 'host' && id) { view('v-host'); return Host.start(id, token, () => { location.hash = '#/'; }, { mode: mode || 'classic', teams: +teams || 2 }); }
+    if (page === 'host' && id) { view('v-host'); return Host.start(id, token, () => { location.hash = '#/'; }, { mode: mode || 'classic', teams: +teams || 2, minutes: +minutes || 7 }); }
     Host.stop();
     loadDash();
   }
@@ -107,7 +108,7 @@
   function fillCourseSelect() {
     const cs = courseList();
     if (courseFilter !== 'all' && !cs.includes(courseFilter)) courseFilter = 'all';
-    $('#dash-course').innerHTML = '<option value="all">📚 Усі курси (' + cs.length + ')</option>' +
+    $('#dash-course').innerHTML = '<option value="all">Усі курси (' + cs.length + ')</option>' +
       cs.map(c => `<option value="${esc(c)}">${esc(c)} · ${quizzes.filter(q => courseOf(q) === c).length}</option>`).join('');
     $('#dash-course').value = courseFilter;
     $('#dash-sort').value = sortMode;
@@ -121,17 +122,17 @@
   function card(q, i) {
     return `
       <div class="quiz-card" style="animation-delay:${Math.min(i, 12) * 40}ms" data-id="${esc(q.id)}">
-        <div class="cover d${esc(q.direction)}">${esc(q.cover || '🤖')}
-          <span class="badge">${DIRS[q.direction]?.e || ''} ${DIRS[q.direction]?.name || ''}</span>
-          ${q.ai ? '<span class="badge ai">✨ ШІ</span>' : ''}</div>
+        <div class="cover d${esc(q.direction)}"><span class="cover-ic">${ic(DIRS[q.direction]?.ic || 'rocket')}</span>
+          <span class="badge">${ic(DIRS[q.direction]?.ic || 'rocket')} ${DIRS[q.direction]?.name || ''}</span>
+          ${q.ai ? `<span class="badge ai">${ic('sparkle')} ШІ</span>` : ''}</div>
         <div class="body"><h3>${esc(q.title)}</h3>
           <div class="meta">${q.count} ${plural(q.count, 'питання', 'питання', 'питань')}${q.age ? ' · ' + esc(q.age) : ''} · оновлено ${new Date(q.updatedAt).toLocaleDateString('uk-UA')}</div>
           ${q.description ? `<div class="meta">${esc(q.description)}</div>` : ''}</div>
         <div class="acts">
-          <button class="btn btn-green btn-sm btn-play" data-act="play">▶ Запустити</button>
-          <button class="icon-btn" data-act="edit" title="Редагувати">✏️</button>
-          <button class="icon-btn" data-act="dup" title="Дублювати">📄</button>
-          <button class="icon-btn danger" data-act="del" title="Видалити">🗑️</button>
+          <button class="btn btn-green btn-sm btn-play" data-act="play">${ic('play')} Запустити</button>
+          <button class="icon-btn" data-act="edit" title="Редагувати">${ic('edit')}</button>
+          <button class="icon-btn" data-act="dup" title="Дублювати">${ic('copy')}</button>
+          <button class="icon-btn danger" data-act="del" title="Видалити">${ic('trash')}</button>
         </div>
       </div>`;
   }
@@ -147,8 +148,8 @@
       $('#quiz-grid').innerHTML = quizzes.length
         ? `<div class="empty"><h2 style="margin:10px 0">Нічого не знайдено</h2><p>Змініть фільтр, курс або пошук.</p></div>`
         : `<div class="empty"><div style="width:140px;margin:0 auto">${Art.mascot({ pose: 'wave', prop: 'magnifier' })}</div><h2 style="margin:10px 0">Тут поки порожньо</h2>
-        <p>Натисніть «✨ Згенерувати з ШІ» — і помічник складе цікавий квіз за хвилину!</p>
-        <button class="btn btn-lg" onclick="document.getElementById('btn-gen').click()">✨ Згенерувати перший квіз</button></div>`;
+        <p>Натисніть «Згенерувати з ШІ» — і помічник складе цікавий квіз за хвилину!</p>
+        <button class="btn btn-lg" onclick="document.getElementById('btn-gen').click()">${ic('sparkle')} Згенерувати перший квіз</button></div>`;
       return;
     }
     if (sortMode !== 'course') {
@@ -160,7 +161,7 @@
       const closed = closedGroups.has(c) && courseFilter === 'all' && !s;
       const age = qs.find(q => q.age)?.age;
       return `<div class="course-group ${closed ? 'closed' : ''}" data-course="${esc(c)}">
-        <h2 class="course-head"><span class="tw">▾</span> ${esc(qs[0].cover && c !== NO_COURSE ? qs[0].cover : '📁')} ${esc(c)}
+        <h2 class="course-head"><span class="tw">${ic('down')}</span> ${ic(c !== NO_COURSE ? (DIRS[qs[0].direction]?.ic || 'folder') : 'folder')} ${esc(c)}
           <span class="count-pill">${qs.length}</span>${age ? `<span class="age">· ${esc(age)}</span>` : ''}</h2>
         <div class="quiz-grid">${qs.map(card).join('')}</div></div>`;
     }).join('');
@@ -187,11 +188,11 @@
     if (b.dataset.act === 'del' && confirm(`Видалити квіз «${q.title}»? Цю дію не можна скасувати.`)) { await api('/api/quizzes/' + id, { method: 'DELETE' }); toast('Квіз видалено'); loadDash(); }
   });
   $('#btn-new').addEventListener('click', () => {
-    pendingDraft = { title: 'Новий квіз', direction: '3d', cover: '🧊', defaultTime: 20, questions: [blankQuestion('quiz', 20)] };
+    pendingDraft = { title: 'Новий квіз', direction: '3d', cover: '', defaultTime: 20, questions: [blankQuestion('quiz', 20)] };
     if (courseFilter !== 'all' && courseFilter !== NO_COURSE) { // створюємо одразу в обраному курсі
       const same = quizzes.filter(q => q.course === courseFilter);
       Object.assign(pendingDraft, { course: courseFilter, courseOrder: same[0]?.courseOrder ?? 9999, age: same[0]?.age || '',
-        direction: same[0]?.direction || '3d', cover: same[0]?.cover || '🧊', quizOrder: same.length + 1 });
+        direction: same[0]?.direction || '3d', cover: '', quizOrder: same.length + 1 });
     }
     location.hash = '#/edit/new';
   });
@@ -203,17 +204,17 @@
     const m = document.createElement('div');
     m.className = 'modal-bg';
     m.innerHTML = `<div class="modal" role="dialog" aria-modal="true">
-      <div class="row"><h2 class="grow">✨ Створити квіз</h2><button class="icon-btn" data-close>✕</button></div>
+      <div class="row"><h2 class="grow h-ic">${ic('sparkle')} Створити квіз</h2><button class="icon-btn" data-close>${ic('close')}</button></div>
       <p class="sub">Вкажіть параметри — після створення квіз можна змінити як завгодно.</p>
       <form id="gen-form" class="gen-grid" autocomplete="off">
         <div class="full"><label class="lbl">Звідки взяти питання</label>
           <div class="src-pick">
-            <label><input type="radio" name="source" value="ai" ${st.source === 'ai' ? 'checked' : ''}><div class="sp"><span class="e">✨</span><b>ШІ складе нові питання</b><small>Унікальні питання саме на ваші теми</small><span class="ai-status" id="ai-status"><span class="spinner dark"></span> перевіряю ШІ…</span></div></label>
-            <label><input type="radio" name="source" value="bank" ${st.source === 'bank' ? 'checked' : ''}><div class="sp"><span class="e">📚</span><b>З бази Robot School</b><small>Перевірені питання, ~20 на кожен напрямок. Працює без інтернету</small></div></label>
+            <label><input type="radio" name="source" value="ai" ${st.source === 'ai' ? 'checked' : ''}><div class="sp"><span class="e">${ic('sparkle')}</span><b>ШІ складе нові питання</b><small>Унікальні питання саме на ваші теми</small><span class="ai-status" id="ai-status"><span class="spinner dark"></span> перевіряю ШІ…</span></div></label>
+            <label><input type="radio" name="source" value="bank" ${st.source === 'bank' ? 'checked' : ''}><div class="sp"><span class="e">${ic('book')}</span><b>З бази Robot School</b><small>Перевірені питання, ~20 на кожен напрямок. Працює без інтернету</small></div></label>
           </div></div>
         <div class="full"><label class="lbl">Напрямок</label>
           <div class="dir-pick">
-            ${[['3d', '🧊', '3D-графіка'], ['robotics', '🤖', 'Робототехніка'], ['programming', '💻', 'Програмування']].map(([v, e, n]) => `<label><input type="radio" name="dir" value="${v}" ${st.direction === v ? 'checked' : ''}><div class="dp"><span class="e">${e}</span>${n}</div></label>`).join('')}
+            ${[['3d', 'cube', '3D-графіка'], ['robotics', 'robot', 'Робототехніка'], ['programming', 'code', 'Програмування']].map(([v, e, n]) => `<label><input type="radio" name="dir" value="${v}" ${st.direction === v ? 'checked' : ''}><div class="dp"><span class="e">${ic(e)}</span>${n}</div></label>`).join('')}
           </div></div>
         <div><label class="lbl">Кількість питань</label>
           <div class="range-row"><input type="range" name="count" min="3" max="30" value="${st.count}"><output></output></div></div>
@@ -228,10 +229,10 @@
         <div><label class="lbl">Складність</label>
           <select class="select" name="difficulty">${['легка', 'середня', 'складна'].map(v => `<option ${v === st.difficulty ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
         <div class="full"><label class="lbl">Типи питань</label>
-          <div class="type-pick">${Object.entries(TYPE_NAMES).map(([k, v]) => `<label><input type="checkbox" name="types" value="${k}" ${st.types.includes(k) ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></div>
+          <div class="type-pick">${Object.entries(TYPE_NAMES).map(([k, v]) => `<label><input type="checkbox" name="types" value="${k}" ${st.types.includes(k) ? 'checked' : ''}><span>${ic(TYPE_IC[k])} ${v}</span></label>`).join('')}</div></div>
         <div class="full ai-only"><label class="lbl">Додаткові побажання для ШІ (необов'язково)</label>
           <input class="input" name="extra" style="font-size:16px" value="${esc(st.extra)}" placeholder="Напр.: питання про проєкт «Електрогітара», з гумором"></div>
-        <div class="full row" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" data-close>Скасувати</button><button class="btn btn-blue btn-lg" id="gen-go">✨ Створити квіз</button></div>
+        <div class="full row" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" data-close>Скасувати</button><button class="btn btn-blue btn-lg" id="gen-go">${ic('sparkle')} Створити квіз</button></div>
       </form></div>`;
     document.body.appendChild(m);
     const f = $('#gen-form', m);
@@ -278,7 +279,7 @@
     const syncSource = () => {
       const ai = f.source.value === 'ai';
       $$('.ai-only', m).forEach(el => el.classList.toggle('hidden', !ai));
-      $('#gen-go', m).textContent = ai ? '✨ Створити через ШІ' : '📚 Зібрати з бази';
+      $('#gen-go', m).innerHTML = ai ? `${ic('sparkle')} Створити через ШІ` : `${ic('book')} Зібрати з бази`;
     };
     f.addEventListener('change', e => { if (e.target.name === 'dir') drawTags(); if (e.target.name === 'source') syncSource(); });
     syncSource();
@@ -286,10 +287,10 @@
     api('/api/ai-status').then(r => {
       if (!document.body.contains(m)) return;
       aiBox.className = 'ai-status ' + (r.ok ? 'ok' : 'bad');
-      aiBox.textContent = r.ok ? `✅ Працює: ${r.model || r.provider}` : `⚠️ ${r.message || 'ШІ недоступний'}`;
+      aiBox.innerHTML = r.ok ? `${ic('check')} Працює: ${esc(r.model || r.provider)}` : `${ic('warn')} ${esc(r.message || 'ШІ недоступний')}`;
       aiBox.title = r.message || '';
       if (!r.ok && f.source.value === 'ai' && !r.configured) { f.source.value = 'bank'; syncSource(); }
-    }).catch(() => { aiBox.className = 'ai-status bad'; aiBox.textContent = '⚠️ Не вдалося перевірити ШІ'; });
+    }).catch(() => { aiBox.className = 'ai-status bad'; aiBox.innerHTML = `${ic('warn')} Не вдалося перевірити ШІ`; });
 
     f.addEventListener('submit', async e => {
       e.preventDefault();
@@ -304,7 +305,7 @@
           <h2>ШІ-помічник складає квіз…</h2><div class="sub" id="think-line">Підбираю найцікавіші питання</div><div class="bar"><i></i></div>
           <div class="hint">На безкоштовному тарифі це може тривати до 1–2 хвилин</div></div>`;
       } else modal.innerHTML = `<div class="thinking"><div class="spinner dark" style="width:44px;height:44px"></div><h2>Збираю квіз із бази…</h2></div>`;
-      const lines = ['Підбираю найцікавіші питання', 'Вигадую хитрі варіанти відповідей', 'Додаю цікаві факти', 'Перевіряю правильні відповіді', 'Розставляю бонусні раунди ⚡'];
+      const lines = ['Підбираю найцікавіші питання', 'Вигадую хитрі варіанти відповідей', 'Додаю цікаві факти', 'Перевіряю правильні відповіді', 'Розставляю бонусні раунди'];
       let li = 0;
       const iv = setInterval(() => { const el = $('#think-line', m); if (el) el.textContent = lines[++li % lines.length]; }, 1800);
       try {
@@ -313,16 +314,16 @@
         close();
         pendingDraft = res.quiz;
         SFX.correct();
-        toast(res.source === 'ai' ? '✨ ШІ склав квіз! Перевірте й збережіть' : '📚 Квіз зібрано з бази. Перевірте й збережіть', 'ok');
+        toast(res.source === 'ai' ? 'ШІ склав квіз! Перевірте й збережіть' : 'Квіз зібрано з бази. Перевірте й збережіть', 'ok');
         if (res.warning) setTimeout(() => toast(res.warning), 600);
         location.hash = '#/edit/new';
       } catch (err) {
         clearInterval(iv);
         SFX.wrong();
-        modal.innerHTML = `<div class="thinking"><div class="big-emoji">😵‍💫</div><h2>Не вдалося створити квіз</h2>
+        modal.innerHTML = `<div class="thinking"><span class="big-ic sad">${ic('sad')}</span><h2>Не вдалося створити квіз</h2>
           <div class="ai-note" style="max-width:560px;text-align:left">${esc(err.message)}</div>
           <div class="row wrap" style="justify-content:center"><button class="btn btn-ghost" data-close>Закрити</button>
-          <button class="btn btn-blue" id="gen-retry">🔁 Спробувати ще раз</button><button class="btn" id="gen-bank">📚 Взяти з бази</button></div></div>`;
+          <button class="btn btn-blue" id="gen-retry">${ic('refresh')} Спробувати ще раз</button><button class="btn" id="gen-bank">${ic('book')} Взяти з бази</button></div></div>`;
         $$('[data-close]', m).forEach(b => b.onclick = close);
         $('#gen-retry', m).onclick = () => { close(); openGenerator(keep); };
         $('#gen-bank', m).onclick = () => { close(); openGenerator({ ...keep, source: 'bank' }); };
@@ -333,7 +334,7 @@
 
   // ── Редактор ──
   function blankQuestion(type = 'quiz', time = 20) {
-    const q = { id: Math.random().toString(36).slice(2, 10), type, text: '', emoji: '❓', time, points: 'standard', fact: '', options: [], correct: [0], answers: [] };
+    const q = { id: Math.random().toString(36).slice(2, 10), type, text: '', emoji: '', pic: '', time, points: 'standard', fact: '', options: [], correct: [0], answers: [] };
     return setType(q, type);
   }
   function setType(q, type) {
@@ -364,17 +365,17 @@
     $('#ed-title').value = draft.title || '';
     $('#ed-dir').value = draft.direction || 'other';
     $('#ed-time').value = draft.defaultTime || 20;
-    $('#ed-cover').value = draft.cover || '🤖';
+    $('#ed-cover').value = draft.cover || '';
     $('#ed-desc').value = draft.description || '';
     $('#ed-course').value = draft.course || '';
     $('#ed-lessons').value = draft.lessons || '';
     $('#ed-age').value = draft.age || '';
     $('#ed-qorder').value = draft.quizOrder || '';
     $('#course-list').innerHTML = courseList().filter(c => c !== NO_COURSE).map(c => `<option value="${esc(c)}">`).join('');
-    $('#ed-topics').textContent = draft.topics ? '🏷️ Теми: ' + draft.topics : '';
+    $('#ed-topics').innerHTML = draft.topics ? `${ic('tag')} Теми: ${esc(draft.topics)}` : '';
     renderList(); renderQ(); status();
   }
-  function status() { $('#ed-status').textContent = dirty ? '● Є незбережені зміни' : '✔ Усе збережено'; }
+  function status() { $('#ed-status').innerHTML = dirty ? `${ic('info')} Є незбережені зміни` : `${ic('check')} Усе збережено`; }
   function touch() { dirty = true; status(); }
 
   ['ed-title', 'ed-dir', 'ed-time', 'ed-cover', 'ed-desc', 'ed-course', 'ed-lessons', 'ed-age', 'ed-qorder'].forEach(id => $('#' + id).addEventListener('input', () => {
@@ -404,8 +405,8 @@
   function renderList() {
     $('#q-list').innerHTML = draft.questions.map((q, i) => `
       <li class="q-item ${i === curQ ? 'active' : ''} ${problems(q) ? 'warn' : ''}" data-i="${i}" title="${esc(problems(q))}">
-        <span class="n">${i + 1}</span><span class="e">${esc(q.emoji || '❓')}</span>
-        <span style="flex:1;min-width:0"><span class="t">${esc(q.text || '(без тексту)')}</span><span class="ty">${TYPE_NAMES[q.type]}${q.points === 'double' ? ' · ⚡x2' : ''}</span></span>
+        <span class="n">${i + 1}</span><span class="e">${ic(TYPE_IC[q.type])}</span>
+        <span style="flex:1;min-width:0"><span class="t">${esc(q.text || '(без тексту)')}</span><span class="ty">${TYPE_NAMES[q.type]}${q.points === 'double' ? ' · x2' : ''}</span></span>
       </li>`).join('');
   }
   $('#q-list').addEventListener('click', e => { const li = e.target.closest('.q-item'); if (li) { curQ = +li.dataset.i; renderList(); renderQ(); } });
@@ -419,9 +420,9 @@
     try {
       const r = await api('/api/regenerate-question', { method: 'POST', body: { direction: draft.direction, topics: draft.topics || draft.title, time: draft.defaultTime, avoid: draft.questions.map(q => q.text).join(' | ').slice(0, 380) } });
       draft.questions.splice(curQ + 1, 0, r.question); curQ++; renderList(); renderQ(); touch();
-      toast('✨ Нове питання додано', 'ok');
+      toast('Нове питання додано', 'ok');
     } catch (e) { toast(e.message, 'bad'); }
-    b.disabled = false; b.textContent = '✨ ШІ-питання';
+    b.disabled = false; b.innerHTML = `${ic('sparkle')} ШІ-питання`;
   });
 
   function renderQ() {
@@ -430,29 +431,29 @@
     if (!q) { el.innerHTML = ''; return; }
     let optsHtml = '';
     if (q.type === 'quiz' || q.type === 'multi') {
-      optsHtml = `<label class="lbl">Варіанти відповідей — позначте ${q.type === 'multi' ? 'ВСІ правильні' : 'правильний'} кнопкою ✔</label>
+      optsHtml = `<label class="lbl">Варіанти відповідей — позначте ${q.type === 'multi' ? 'ВСІ правильні' : 'правильний'} кнопкою з галочкою</label>
         <div class="opt-edit">${q.options.map((o, i) => `<div class="opt-row ${ANSWER_STYLE[i].cls}">
           <span class="ic">${ANSWER_STYLE[i].icon}</span><input type="text" data-opt="${i}" value="${esc(o)}" maxlength="120" placeholder="Варіант ${i + 1}">
-          <button type="button" class="mark ${q.correct.includes(i) ? 'on' : ''}" data-mark="${i}" title="Правильна відповідь">✔</button>
-          ${q.options.length > 2 ? `<button type="button" class="del" data-delopt="${i}" title="Видалити варіант">✕</button>` : ''}</div>`).join('')}</div>
-        ${q.options.length < 6 ? '<button type="button" class="btn btn-sm btn-ghost" id="opt-add" style="margin-top:10px">➕ Варіант</button>' : ''}`;
+          <button type="button" class="mark ${q.correct.includes(i) ? 'on' : ''}" data-mark="${i}" title="Правильна відповідь">${ic('check')}</button>
+          ${q.options.length > 2 ? `<button type="button" class="del" data-delopt="${i}" title="Видалити варіант">${ic('close')}</button>` : ''}</div>`).join('')}</div>
+        ${q.options.length < 6 ? `<button type="button" class="btn btn-sm btn-ghost" id="opt-add" style="margin-top:10px">${ic('plus')} Варіант</button>` : ''}`;
     } else if (q.type === 'truefalse') {
       optsHtml = `<label class="lbl">Правильна відповідь</label><div class="opt-edit">
-        ${['Правда', 'Неправда'].map((o, i) => `<div class="opt-row" style="background:${i ? 'var(--a0)' : 'var(--a3)'}"><span class="ic">${i ? '👎' : '👍'}</span><b style="flex:1;font-size:18px">${o}</b>
-        <button type="button" class="mark ${q.correct[0] === i ? 'on' : ''}" data-mark="${i}">✔</button></div>`).join('')}</div>`;
+        ${['Правда', 'Неправда'].map((o, i) => `<div class="opt-row" style="background:${i ? 'var(--a0)' : 'var(--a3)'}"><span class="ic">${FX.TF_ICON[i]}</span><b style="flex:1;font-size:18px">${o}</b>
+        <button type="button" class="mark ${q.correct[0] === i ? 'on' : ''}" data-mark="${i}">${ic('check')}</button></div>`).join('')}</div>`;
     } else if (q.type === 'order') {
       optsHtml = `<label class="lbl">Кроки у ПРАВИЛЬНОМУ порядку (учні побачать їх перемішаними)</label>
         <div class="opt-edit order-edit" style="grid-template-columns:1fr">${q.options.map((o, i) => `<div class="opt-row">
           <span class="ic" style="font-family:var(--head)">${i + 1}</span><input type="text" data-opt="${i}" value="${esc(o)}" maxlength="120" placeholder="Крок ${i + 1}">
-          <button type="button" class="del" data-up="${i}" title="Вище" ${i === 0 ? 'disabled' : ''}>▲</button>
-          ${q.options.length > 3 ? `<button type="button" class="del" data-delopt="${i}" title="Видалити">✕</button>` : ''}</div>`).join('')}</div>
-        ${q.options.length < 6 ? '<button type="button" class="btn btn-sm btn-ghost" id="opt-add" style="margin-top:10px">➕ Крок</button>' : ''}`;
+          <button type="button" class="del" data-up="${i}" title="Вище" ${i === 0 ? 'disabled' : ''}>${ic('up')}</button>
+          ${q.options.length > 3 ? `<button type="button" class="del" data-delopt="${i}" title="Видалити">${ic('close')}</button>` : ''}</div>`).join('')}</div>
+        ${q.options.length < 6 ? `<button type="button" class="btn btn-sm btn-ghost" id="opt-add" style="margin-top:10px">${ic('plus')} Крок</button>` : ''}`;
     } else if (q.type === 'input') {
       optsHtml = `<label class="lbl">Прийнятні відповіді (регістр і лапки не враховуються)</label>
         <div class="opt-edit" style="grid-template-columns:1fr">${q.answers.map((a, i) => `<div class="opt-row" style="background:var(--a1)">
-          <span class="ic">✍️</span><input type="text" data-ans="${i}" value="${esc(a)}" maxlength="80" placeholder="Відповідь">
-          ${q.answers.length > 1 ? `<button type="button" class="del" data-delans="${i}">✕</button>` : ''}</div>`).join('')}</div>
-        <button type="button" class="btn btn-sm btn-ghost" id="ans-add" style="margin-top:10px">➕ Інший варіант написання</button>
+          <span class="ic">${ic('pencil')}</span><input type="text" data-ans="${i}" value="${esc(a)}" maxlength="80" placeholder="Відповідь">
+          ${q.answers.length > 1 ? `<button type="button" class="del" data-delans="${i}">${ic('close')}</button>` : ''}</div>`).join('')}</div>
+        <button type="button" class="btn btn-sm btn-ghost" id="ans-add" style="margin-top:10px">${ic('plus')} Інший варіант написання</button>
         <div class="hint">Додайте варіанти: «Suzanne», «Сюзанна» тощо.</div>`;
     }
     el.innerHTML = `
@@ -461,29 +462,29 @@
           <select class="select" id="qe-type">${Object.entries(TYPE_NAMES).map(([k, v]) => `<option value="${k}" ${q.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
         <div style="width:110px"><label class="lbl">Час, с</label><input class="input" id="qe-time" type="number" min="5" max="240" value="${q.time}"></div>
         <div style="width:170px"><label class="lbl">Бали</label>
-          <select class="select" id="qe-points"><option value="standard" ${q.points === 'standard' ? 'selected' : ''}>Звичайні</option><option value="double" ${q.points === 'double' ? 'selected' : ''}>⚡ Подвійні</option><option value="none" ${q.points === 'none' ? 'selected' : ''}>Без балів</option></select></div>
-        <div style="width:80px;min-width:80px"><label class="lbl">Емодзі</label><input class="input emoji-in" id="qe-emoji" maxlength="4" value="${esc(q.emoji)}"></div>
+          <select class="select" id="qe-points"><option value="standard" ${q.points === 'standard' ? 'selected' : ''}>Звичайні</option><option value="double" ${q.points === 'double' ? 'selected' : ''}>Подвійні (x2)</option><option value="none" ${q.points === 'none' ? 'selected' : ''}>Без балів</option></select></div>
+        <div style="width:150px;min-width:150px"><label class="lbl">Картинка</label><button type="button" class="pic-btn" id="qe-pic" title="Обрати анімацію з Бріком">${FX.questionPic(q)}<span>${q.pic ? 'Змінити' : 'Випадкова'}</span></button></div>
       </div>
       <div style="margin-top:14px"><label class="lbl">Питання ${curQ + 1} з ${draft.questions.length}</label>
         <textarea class="input" id="qe-text" maxlength="400" placeholder="Напишіть питання…">${esc(q.text)}</textarea></div>
       <div style="margin-top:14px" id="qe-opts">${optsHtml}</div>
-      <div style="margin-top:14px"><label class="lbl">💡 Цікавий факт / пояснення (покажемо після відповіді)</label>
+      <div style="margin-top:14px"><label class="lbl h-ic">${ic('bulb')} Цікавий факт / пояснення (покажемо після відповіді)</label>
         <textarea class="input" id="qe-fact" maxlength="400" style="font-size:16px;font-family:var(--body);min-height:60px">${esc(q.fact)}</textarea></div>
       <div class="row wrap" style="margin-top:16px">
-        <button type="button" class="btn btn-sm" id="qe-regen">✨ Замінити питання (ШІ)</button>
+        <button type="button" class="btn btn-sm" id="qe-regen">${ic('sparkle')} Замінити питання (ШІ)</button>
         <div class="grow"></div>
-        <button type="button" class="icon-btn" id="qe-up" title="Перемістити вище">⬆️</button>
-        <button type="button" class="icon-btn" id="qe-down" title="Перемістити нижче">⬇️</button>
-        <button type="button" class="icon-btn" id="qe-dup" title="Дублювати">📄</button>
-        <button type="button" class="icon-btn danger" id="qe-del" title="Видалити питання">🗑️</button>
+        <button type="button" class="icon-btn" id="qe-up" title="Перемістити вище">${ic('up')}</button>
+        <button type="button" class="icon-btn" id="qe-down" title="Перемістити нижче">${ic('down')}</button>
+        <button type="button" class="icon-btn" id="qe-dup" title="Дублювати">${ic('copy')}</button>
+        <button type="button" class="icon-btn danger" id="qe-del" title="Видалити питання">${ic('trash')}</button>
       </div>
-      <div class="err" id="qe-warn" style="color:#B26B00">${problems(q) ? '⚠️ ' + problems(q) : ''}</div>`;
+      <div class="err" id="qe-warn" style="color:#B26B00">${problems(q) ? ic('warn') + ' ' + esc(problems(q)) : ''}</div>`;
 
-    const refreshMeta = () => { renderList(); $('#qe-warn').textContent = problems(q) ? '⚠️ ' + problems(q) : ''; touch(); };
+    const refreshMeta = () => { renderList(); $('#qe-warn').innerHTML = problems(q) ? ic('warn') + ' ' + esc(problems(q)) : ''; touch(); };
     $('#qe-type').onchange = e => { setType(q, e.target.value); renderQ(); renderList(); touch(); };
     $('#qe-time').oninput = e => { q.time = Math.max(5, Math.min(240, +e.target.value || 20)); touch(); };
     $('#qe-points').onchange = e => { q.points = e.target.value; refreshMeta(); };
-    $('#qe-emoji').oninput = e => { q.emoji = e.target.value; refreshMeta(); };
+    $('#qe-pic').onclick = () => openPicPicker(q.pic, id => { q.pic = id; renderQ(); renderList(); touch(); });
     $('#qe-text').oninput = e => { q.text = e.target.value; refreshMeta(); };
     $('#qe-fact').oninput = e => { q.fact = e.target.value; touch(); };
     const opts = $('#qe-opts');
@@ -523,8 +524,8 @@
         const r = await api('/api/regenerate-question', { method: 'POST', body: { direction: draft.direction, topics: draft.topics || draft.title, time: q.time, type: q.type, avoid: q.text } });
         r.question.id = q.id;
         draft.questions[curQ] = r.question; renderList(); renderQ(); touch();
-        toast('✨ Питання оновлено', 'ok');
-      } catch (e) { toast(e.message, 'bad'); b.disabled = false; b.textContent = '✨ Замінити питання (ШІ)'; }
+        toast('Питання оновлено', 'ok');
+      } catch (e) { toast(e.message, 'bad'); b.disabled = false; b.innerHTML = `${ic('sparkle')} Замінити питання (ШІ)`; }
     };
   }
   function move(d) {
@@ -542,7 +543,7 @@
     draft = saved; dirty = false; status();
     pendingDraft = null;
     if (isNew) { history.replaceState(null, '', '#/edit/' + saved.id); lastHash = location.hash; }
-    toast('💾 Квіз збережено', 'ok');
+    toast('Квіз збережено', 'ok');
     return saved;
   }
   $('#ed-save').addEventListener('click', () => save().catch(e => toast(e.message, 'bad')));
@@ -551,48 +552,71 @@
   });
   $('#ed-back').addEventListener('click', () => { location.hash = '#/'; });
 
+  // ── Вибір картинки-анімації ──
+  function openPicPicker(cur, onPick) {
+    const m = document.createElement('div');
+    m.className = 'modal-bg';
+    m.innerHTML = `<div class="modal" style="max-width:1000px"><div class="row"><h2 class="grow h-ic">${ic('image')} Анімація з Бріком</h2><button class="icon-btn" data-close>${ic('close')}</button></div>
+      <p class="sub">Оберіть сцену для питання або залиште «Випадкова» — тоді сцена підбирається автоматично.</p>
+      <div class="pic-grid"><button type="button" class="pic-opt ${!cur ? 'sel' : ''}" data-pic=""><span class="pic-rand">${ic('dice')}</span><b>Випадкова</b></button>
+      ${Scenes.list.map(s => `<button type="button" class="pic-opt ${cur === s.id ? 'sel' : ''}" data-pic="${s.id}">${Scenes.svg(s.id)}<b>${esc(s.title)}</b></button>`).join('')}</div></div>`;
+    document.body.appendChild(m);
+    const close = () => m.remove();
+    $$('[data-close]', m).forEach(b => b.onclick = close);
+    m.addEventListener('mousedown', e => { if (e.target === m) close(); });
+    m.addEventListener('click', e => { const b = e.target.closest('[data-pic]'); if (b) { onPick(b.dataset.pic); close(); SFX.pop(); } });
+  }
+
   // ── Вибір ігрового режиму ──
   function modeArt(k) {
     if (k === 'classic') return `<div style="width:92px">${Art.mascot({ pose: 'cheer', prop: 'trophy' })}</div>`;
-    if (k === 'race') return `${Art.rocket('#FF5A5F')}<span style="font-size:22px">✨</span><div class="planet"></div>`;
-    if (k === 'bug') return `<div style="width:54px">${Robot.svg({ body: 1, color: 4, eyes: 1, mouth: 3, antenna: 1 }, { noBg: true })}</div><div style="width:120px">${Art.bugMonster()}</div>`;
-    return `<div style="display:flex;align-items:flex-end;gap:10px">${['#2F6BFF', '#FFB020', '#18B95C'].map((c, i) => `<div style="display:flex;flex-direction:column-reverse">${Array.from({ length: 2 + i }, () => `<div style="width:42px;margin-top:-3px">${Art.brick(c)}</div>`).join('')}</div>`).join('')}</div><span style="font-size:34px;align-self:flex-start;margin-top:8px">🚩</span>`;
+    if (k === 'race') return `${Art.rocket('#FF5A5F')}<span class="art-star">${ic('star')}</span><div class="planet"></div>`;
+    if (k === 'bug') return `<div style="width:54px" class="art-run">${Robot.svg({ body: 1, color: 4, eyes: 1, mouth: 3, antenna: 1 }, { noBg: true })}</div><div style="width:120px">${Art.bugMonster()}</div>`;
+    if (k === 'crypto') return `<div style="width:120px">${Scenes.svg('hacker')}</div><span class="art-coins">${ic('coin')}${ic('key')}${ic('lock')}</span>`;
+    return `<div style="display:flex;align-items:flex-end;gap:10px">${['#2F6BFF', '#FFB020', '#18B95C'].map((c, i) => `<div style="display:flex;flex-direction:column-reverse">${Array.from({ length: 2 + i }, () => `<div style="width:42px;margin-top:-3px">${Art.brick(c)}</div>`).join('')}</div>`).join('')}</div><span class="art-flag">${ic('flag')}</span>`;
   }
   function openModePicker(id, title) {
     let mode = sessionStorage.getItem('rs-last-mode') || 'classic';
+    if (!Art.MODES[mode]) mode = 'classic';
     let teams = +sessionStorage.getItem('rs-last-teams') || 2;
+    let minutes = +sessionStorage.getItem('rs-last-min') || 7;
     const m = document.createElement('div');
     m.className = 'modal-bg';
-    m.innerHTML = `<div class="modal" role="dialog" aria-modal="true" style="max-width:900px">
-      <div class="row"><h2 class="grow">🎮 Обери режим гри</h2><button class="icon-btn" data-close>✕</button></div>
+    m.innerHTML = `<div class="modal" role="dialog" aria-modal="true" style="max-width:960px">
+      <div class="row"><h2 class="grow h-ic">${ic('play')} Обери режим гри</h2><button class="icon-btn" data-close>${ic('close')}</button></div>
       <p class="sub">«${esc(title || '')}» — питання ті самі, змінюється спосіб гри.</p>
       <div class="mode-grid">${Object.entries(Art.MODES).map(([k, v]) => `
         <button type="button" class="mode-card ${k === mode ? 'sel' : ''}" data-mode="${k}">
-          <div class="art art-${k}">${modeArt(k)}${k === 'towers' ? '<span class="tag">👥 Команди</span>' : '<span class="tag">👤 Кожен сам</span>'}</div>
-          <div class="txt"><h3>${v.emoji} ${esc(v.name)}</h3><p>${esc(v.desc)}</p></div>
+          <div class="art art-${k}">${modeArt(k)}<span class="tag">${k === 'towers' ? `${ic('users')} Команди` : v.paced ? `${ic('run')} Кожен у своєму темпі` : `${ic('user')} Усі разом`}</span></div>
+          <div class="txt"><h3 class="h-ic">${ic(v.icon)} ${esc(v.name)}</h3><p>${esc(v.desc)}</p></div>
         </button>`).join('')}</div>
-      <div class="team-pick ${mode === 'towers' ? '' : 'hidden'}"><b>Кількість команд:</b>${[2, 3, 4].map(n => `<button type="button" data-teams="${n}" class="${n === teams ? 'on' : ''}">${n}</button>`).join('')}<span class="hint">Учні розподіляться автоматично й порівну</span></div>
-      <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn btn-ghost" data-close>Скасувати</button><button class="btn btn-green btn-lg" id="mp-go">▶ Почати</button></div>
+      <div class="team-pick ${mode === 'towers' ? '' : 'hidden'}" data-opt="towers"><b>Кількість команд:</b>${[2, 3, 4].map(n => `<button type="button" data-teams="${n}" class="${n === teams ? 'on' : ''}">${n}</button>`).join('')}<span class="hint">Учні розподіляться автоматично й порівну</span></div>
+      <div class="team-pick ${mode === 'crypto' ? '' : 'hidden'}" data-opt="crypto"><b>Тривалість гри:</b>${[3, 5, 7, 10, 15].map(n => `<button type="button" data-min="${n}" class="${n === minutes ? 'on' : ''}">${n} хв</button>`).join('')}<span class="hint">Питання повторюються по колу, поки йде час</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn btn-ghost" data-close>Скасувати</button><button class="btn btn-green btn-lg" id="mp-go">${ic('play')} Почати</button></div>
     </div>`;
     document.body.appendChild(m);
     const close = () => m.remove();
     $$('[data-close]', m).forEach(b => b.onclick = close);
     m.addEventListener('mousedown', e => { if (e.target === m) close(); });
+    const sync = () => $$('[data-opt]', m).forEach(x => x.classList.toggle('hidden', x.dataset.opt !== mode));
     m.addEventListener('click', e => {
       const c = e.target.closest('.mode-card');
-      if (c) { mode = c.dataset.mode; $$('.mode-card', m).forEach(x => x.classList.toggle('sel', x === c)); $('.team-pick', m).classList.toggle('hidden', mode !== 'towers'); SFX.pop(); }
+      if (c) { mode = c.dataset.mode; $$('.mode-card', m).forEach(x => x.classList.toggle('sel', x === c)); sync(); SFX.pop(); }
       const t = e.target.closest('[data-teams]');
       if (t) { teams = +t.dataset.teams; $$('[data-teams]', m).forEach(x => x.classList.toggle('on', x === t)); SFX.click(); }
+      const mi = e.target.closest('[data-min]');
+      if (mi) { minutes = +mi.dataset.min; $$('[data-min]', m).forEach(x => x.classList.toggle('on', x === mi)); SFX.click(); }
     });
     m.addEventListener('dblclick', e => { if (e.target.closest('.mode-card')) $('#mp-go', m).click(); });
     $('#mp-go', m).onclick = () => {
-      try { sessionStorage.setItem('rs-last-mode', mode); sessionStorage.setItem('rs-last-teams', teams); } catch (_) {}
+      try { sessionStorage.setItem('rs-last-mode', mode); sessionStorage.setItem('rs-last-teams', teams); sessionStorage.setItem('rs-last-min', minutes); } catch (_) {}
       close();
-      location.hash = `#/host/${id}/${mode}/${teams}`;
+      location.hash = `#/host/${id}/${mode}/${teams}/${minutes}`;
     };
   }
 
-  FX.muteButton();
+  Icons.hydrate();
+  FX.soundPanel();
   Art.background();
   $('#login-mascot').innerHTML = Art.mascot({ pose: 'wave', prop: 'laptop', light: true });
   document.addEventListener('pointerdown', () => SFX.unlock(), { once: true });
