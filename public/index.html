@@ -14,7 +14,7 @@
   <div class="logo-center"><span class="rs-logo"><img src="/img/logo-white.png" alt="Robot School"><i class="lid l"></i><i class="lid r"></i></span></div>
   <div class="center">
    <div class="join-layout">
-    <div class="join-mascot" id="pin-mascot"><div class="speech">Привіт! Я Брік 👋<br>Готовий до гри?</div></div>
+    <div class="join-mascot" id="pin-mascot"><div class="speech">Привіт! Я Брік.<br>Готовий до гри?</div></div>
     <form class="card join-card anim-zoom" id="f-pin" autocomplete="off">
       <div class="steps"><i class="on"></i><i></i><i></i></div>
       <div class="join-mascot sm" id="pin-mascot-sm"></div>
@@ -22,13 +22,13 @@
       <p>Його покаже вчитель на великому екрані</p>
       <input class="input input-big" id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" aria-label="Код гри">
       <div class="err" id="pin-err"></div>
-      <button class="btn btn-blue btn-block btn-lg" type="submit">Далі ➜</button>
+      <button class="btn btn-blue btn-block btn-lg" type="submit">Далі <i data-ic="next"></i></button>
     </form>
    </div>
   </div>
   <div class="peek-robots" id="peek"></div>
-  <div class="foot-note">🔒 Без реєстрації. Твій нікнейм і робот ніде не зберігаються — вони зникнуть одразу після гри.<br><br>
-    <a class="teacher-link" href="/admin">👩‍🏫 Вхід для вчителя</a></div>
+  <div class="foot-note"><i data-ic="lock"></i> Без реєстрації. Твій нікнейм і робот ніде не зберігаються — вони зникнуть одразу після гри.<br><br>
+    <a class="teacher-link" href="/admin"><i data-ic="teacher"></i> Вхід для вчителя</a></div>
 </section>
 
 <!-- 2. Нікнейм -->
@@ -37,15 +37,15 @@
   <div class="center">
     <form class="card join-card anim-zoom" id="f-nick" autocomplete="off">
       <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
-      <div class="big-emoji">🏷️</div>
+      <div class="card-ic"><i data-ic="tag"></i></div>
       <h1>Як тебе звати у грі?</h1>
       <p class="quiz-title-line"></p>
       <div class="row">
         <input class="input grow" id="nick" maxlength="16" placeholder="Твій нікнейм" aria-label="Нікнейм">
-        <button type="button" class="btn btn-ghost" id="nick-rand" title="Придумати нікнейм">🎲</button>
+        <button type="button" class="btn btn-ghost" id="nick-rand" title="Придумати нікнейм"><i data-ic="dice"></i></button>
       </div>
       <div class="err" id="nick-err"></div>
-      <button class="btn btn-blue btn-block btn-lg" type="submit">Далі — створити робота ➜</button>
+      <button class="btn btn-blue btn-block btn-lg" type="submit">Далі — створити робота <i data-ic="next"></i></button>
     </form>
   </div>
 </section>
@@ -56,12 +56,12 @@
   <div class="center">
     <div class="card anim-zoom" style="width:100%;max-width:980px">
       <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      <h1 style="text-align:center;margin-bottom:16px">🛠️ Збери свого робота!</h1>
+      <h1 class="h-ic" style="justify-content:center;margin-bottom:16px"><i data-ic="gear"></i> Збери свого робота!</h1>
       <div id="av-editor"></div>
       <div class="err" id="av-err" style="text-align:center"></div>
       <div class="row" style="justify-content:center;margin-top:14px">
         <button class="btn btn-ghost hidden" id="av-cancel" type="button">Скасувати</button>
-        <button class="btn btn-green btn-lg" id="av-done" type="button">🚀 Готово! У гру</button>
+        <button class="btn btn-green btn-lg" id="av-done" type="button"><i data-ic="rocket"></i> Готово! У гру</button>
       </div>
     </div>
   </div>
@@ -71,21 +71,34 @@
 <section class="screen hidden" id="s-lobby">
   <div class="logo-center"><span class="rs-logo"><img src="/img/logo-white.png" alt="Robot School"><i class="lid l"></i><i class="lid r"></i></span></div>
   <div class="center">
-    <div class="white head" style="font-size:22px">Ти в грі! ✅</div>
+    <div class="white head h-ic" style="font-size:22px">Ти в грі! <i data-ic="check"></i></div>
     <div id="lobby-mode"></div>
     <div class="me-robot" id="lobby-robot"></div>
     <div class="me-name" id="lobby-name"></div>
     <div class="white" style="font-size:20px;font-weight:800">Чекаємо, поки вчитель почне<span class="dots"></span></div>
-    <button class="btn btn-white" id="change-robot" type="button">🎨 Змінити робота</button>
+    <button class="btn btn-white" id="change-robot" type="button"><i data-ic="palette"></i> Змінити робота</button>
+  </div>
+</section>
+
+<!-- 4б. Пароль (Кібер-злам) -->
+<section class="screen hidden" id="s-password">
+  <div class="center">
+    <div class="card join-card anim-zoom" style="max-width:520px">
+      <div class="card-ic hack"><i data-ic="lock"></i></div>
+      <h1>Обери свій секретний пароль</h1>
+      <p>Інші гравці спробують його вгадати, щоб забрати твої робокоїни. Нікому не кажи!</p>
+      <div class="pw-grid" id="pw-grid"></div>
+    </div>
   </div>
 </section>
 
 <!-- 5. Приготуйся -->
 <section class="screen hidden" id="s-ready">
   <div class="center">
+    <div class="ready-pic" id="ready-pic"></div>
     <div class="qtype-pill" id="ready-n"></div>
     <div class="qtype-pill" id="ready-type"></div>
-    <div class="double-badge hidden" id="ready-double">⚡ ПОДВІЙНІ БАЛИ ⚡</div>
+    <div class="double-badge hidden" id="ready-double"><i data-ic="bolt"></i> ПОДВІЙНІ БАЛИ</div>
     <div class="countdown" id="ready-count">3</div>
   </div>
 </section>
@@ -93,12 +106,12 @@
 <!-- 6. Питання -->
 <section class="screen hidden" id="s-question">
   <div class="q-head">
-    <div class="q-num" id="q-num"></div>
-    <div class="q-emoji" id="q-emoji"></div>
-    <div class="q-text" id="q-text"></div>
+    <div class="q-pic" id="q-pic"></div>
+    <div class="q-text-wrap"><div class="q-num" id="q-num"></div><div class="q-text" id="q-text"></div></div>
     <div class="timer-num" id="q-timer">20</div>
   </div>
   <div class="timer-bar"><i id="q-bar"></i></div>
+  <div class="mode-strip hidden" id="q-strip"></div>
   <div class="white head" style="text-align:center;padding:10px 0 0" id="q-hint"></div>
   <div id="q-body" style="flex:1;display:flex;flex-direction:column"></div>
 </section>
@@ -106,8 +119,8 @@
 <!-- 7. Відповідь прийнято -->
 <section class="screen hidden" id="s-sent">
   <div class="center">
-    <div class="me-robot" id="sent-robot"></div>
-    <div class="result-title" style="font-size:34px">Відповідь прийнято! ⚡</div>
+    <div class="sent-pic" id="sent-pic"></div>
+    <div class="result-title" style="font-size:32px">Відповідь прийнято!</div>
     <div class="white" style="font-size:18px;font-weight:800" id="sent-quip"></div>
   </div>
 </section>
@@ -120,6 +133,19 @@
     <div class="result-points" id="r-points"></div>
     <div class="streak hidden" id="r-streak"></div>
     <div class="info-card" id="r-info"></div>
+    <button class="btn btn-white btn-lg hidden" id="r-next" type="button">Далі <i data-ic="next"></i></button>
+  </div>
+</section>
+
+<!-- 8б. Скриньки (Кібер-злам) -->
+<section class="screen hidden" id="s-chest">
+  <div class="center">
+    <div class="result-title" style="font-size:32px">Правильно! Обери скриньку</div>
+    <div class="white" style="font-weight:800" id="chest-coins"></div>
+    <div class="chests" id="chests"></div>
+    <div class="info-card hidden" id="chest-res"></div>
+    <div id="hack-box" class="hack-box hidden"></div>
+    <button class="btn btn-white btn-lg hidden" id="chest-next" type="button">Далі <i data-ic="next"></i></button>
   </div>
 </section>
 
@@ -128,6 +154,7 @@
   <div class="center">
     <div class="me-robot" id="wait-robot"></div>
     <div class="result-title" style="font-size:28px" id="wait-text"></div>
+    <div class="info-card hidden" id="wait-info"></div>
   </div>
 </section>
 
@@ -138,17 +165,21 @@
     <div class="medal" id="end-medal"></div>
     <div class="result-title" id="end-title"></div>
     <div class="result-points" id="end-score"></div>
-    <div class="podium-mini" id="end-podium"></div>
     <div id="end-mode"></div>
-    <div class="info-card"><b>Дякуємо за гру! 💙</b><div class="small">Твій нікнейм і робот уже видалені з сервера.</div></div>
-    <button class="btn btn-lg" id="play-again" type="button">🔁 Зіграти ще</button>
+    <div class="podium-mini" id="end-podium"></div>
+    <div class="info-card"><b>Дякуємо за гру!</b><div class="small">Твій нікнейм і робот уже видалені з сервера.</div></div>
+    <button class="btn btn-lg" id="play-again" type="button"><i data-ic="refresh"></i> Зіграти ще</button>
   </div>
 </section>
 
+<div class="alert-pop hidden" id="alert-pop"></div>
+
 <script src="/socket.io/socket.io.js"></script>
+<script src="/js/icons.js"></script>
 <script src="/js/fx.js"></script>
 <script src="/js/avatar.js"></script>
 <script src="/js/art.js"></script>
+<script src="/js/scenes.js"></script>
 <script src="/js/player.js"></script>
 </body>
 </html>

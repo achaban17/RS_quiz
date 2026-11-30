@@ -16,9 +16,9 @@
     bg: BGS,
   };
   const TABS = [
-    ['body', 'Корпус', '🤖'], ['color', 'Колір', '🎨'], ['eyes', 'Очі', '👀'], ['mouth', 'Рот', '😄'],
-    ['antenna', 'Антена', '📡'], ['hat', 'Шапка', '🎩'], ['glasses', 'Окуляри', '🕶️'], ['neck', 'Прикраса', '🎀'],
-    ['hand', 'У руці', '🔧'], ['bg', 'Фон', '🖼️'],
+    ['body', 'Корпус', 'robot'], ['color', 'Колір', 'palette'], ['eyes', 'Очі', 'eye'], ['mouth', 'Рот', 'happy'],
+    ['antenna', 'Антена', 'wifi'], ['hat', 'Шапка', 'crown'], ['glasses', 'Окуляри', 'search'], ['neck', 'Прикраса', 'medal'],
+    ['hand', 'У руці', 'hand'], ['bg', 'Фон', 'image'],
   ];
 
   function shade(hex, amt) {
@@ -195,7 +195,7 @@ ${handSVG(a.hand)}
     root.innerHTML = `
       <div class="av-editor">
         <div class="av-preview-wrap"><div class="av-preview"></div>
-          <button type="button" class="btn btn-ghost av-random">🎲 Випадковий робот</button></div>
+          <button type="button" class="btn btn-ghost av-random">${global.ic ? global.ic('dice') : ''} Випадковий робот</button></div>
         <div class="av-panel">
           <div class="av-tabs" role="tablist"></div>
           <div class="av-grid"></div>
@@ -204,7 +204,7 @@ ${handSVG(a.hand)}
     const prev = root.querySelector('.av-preview');
     const tabs = root.querySelector('.av-tabs');
     const grid = root.querySelector('.av-grid');
-    tabs.innerHTML = TABS.map(([k, name, ic]) => `<button type="button" class="av-tab" data-k="${k}" role="tab"><span>${ic}</span>${name}</button>`).join('');
+    tabs.innerHTML = TABS.map(([k, name, ic]) => `<button type="button" class="av-tab" data-k="${k}" role="tab">${global.ic ? global.ic(ic) : ''}${name}</button>`).join('');
     function render() {
       prev.innerHTML = svg(state);
       prev.classList.remove('pop'); void prev.offsetWidth; prev.classList.add('pop');
