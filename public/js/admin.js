@@ -367,6 +367,11 @@
     $('#ed-time').value = draft.defaultTime || 20;
     $('#ed-cover').value = draft.cover || '';
     $('#ed-desc').value = draft.description || '';
+    const act = Scenes.activeThemes();
+    const actName = act.holidays.map(h => (Scenes.CATS.find(c => c.id === h) || {}).name).filter(Boolean).join(', ');
+    $('#ed-theme').innerHTML = `<option value="auto">Авто: свята за датою${actName ? ' (зараз: ' + actName + ')' : ''}</option><option value="none">Лише навчальні</option>` +
+      Scenes.CATS.filter(c => c.id !== 'study').map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+    $('#ed-theme').value = draft.theme || 'auto';
     $('#ed-course').value = draft.course || '';
     $('#ed-lessons').value = draft.lessons || '';
     $('#ed-age').value = draft.age || '';
@@ -378,6 +383,7 @@
   function status() { $('#ed-status').innerHTML = dirty ? `${ic('info')} Є незбережені зміни` : `${ic('check')} Усе збережено`; }
   function touch() { dirty = true; status(); }
 
+  $('#ed-theme').addEventListener('change', () => { draft.theme = $('#ed-theme').value; renderQ(); touch(); });
   ['ed-title', 'ed-dir', 'ed-time', 'ed-cover', 'ed-desc', 'ed-course', 'ed-lessons', 'ed-age', 'ed-qorder'].forEach(id => $('#' + id).addEventListener('input', () => {
     draft.title = $('#ed-title').value; draft.direction = $('#ed-dir').value; draft.defaultTime = +$('#ed-time').value || 20;
     draft.cover = $('#ed-cover').value; draft.description = $('#ed-desc').value;
@@ -463,7 +469,7 @@
         <div style="width:110px"><label class="lbl">Час, с</label><input class="input" id="qe-time" type="number" min="5" max="240" value="${q.time}"></div>
         <div style="width:170px"><label class="lbl">Бали</label>
           <select class="select" id="qe-points"><option value="standard" ${q.points === 'standard' ? 'selected' : ''}>Звичайні</option><option value="double" ${q.points === 'double' ? 'selected' : ''}>Подвійні (x2)</option><option value="none" ${q.points === 'none' ? 'selected' : ''}>Без балів</option></select></div>
-        <div style="width:150px;min-width:150px"><label class="lbl">Картинка</label><button type="button" class="pic-btn" id="qe-pic" title="Обрати анімацію з Бріком">${FX.questionPic(q)}<span>${q.pic ? 'Змінити' : 'Випадкова'}</span></button></div>
+        <div style="width:150px;min-width:150px"><label class="lbl">Картинка</label><button type="button" class="pic-btn" id="qe-pic" title="Обрати анімацію з Бріком">${FX.questionPic({ ...q, theme: draft.theme })}<span>${q.pic ? 'Змінити' : 'Випадкова'}</span></button></div>
       </div>
       <div style="margin-top:14px"><label class="lbl">Питання ${curQ + 1} з ${draft.questions.length}</label>
         <textarea class="input" id="qe-text" maxlength="400" placeholder="Напишіть питання…">${esc(q.text)}</textarea></div>
@@ -556,15 +562,26 @@
   function openPicPicker(cur, onPick) {
     const m = document.createElement('div');
     m.className = 'modal-bg';
-    m.innerHTML = `<div class="modal" style="max-width:1000px"><div class="row"><h2 class="grow h-ic">${ic('image')} Анімація з Бріком</h2><button class="icon-btn" data-close>${ic('close')}</button></div>
-      <p class="sub">Оберіть сцену для питання або залиште «Випадкова» — тоді сцена підбирається автоматично.</p>
-      <div class="pic-grid"><button type="button" class="pic-opt ${!cur ? 'sel' : ''}" data-pic=""><span class="pic-rand">${ic('dice')}</span><b>Випадкова</b></button>
-      ${Scenes.list.map(s => `<button type="button" class="pic-opt ${cur === s.id ? 'sel' : ''}" data-pic="${s.id}">${Scenes.svg(s.id)}<b>${esc(s.title)}</b></button>`).join('')}</div></div>`;
+    const curCat = (Scenes.list.find(s => s.id === cur) || {}).cat || 'study';
+    m.innerHTML = `<div class="modal" style="max-width:1040px"><div class="row"><h2 class="grow h-ic">${ic('image')} Анімація з Бріком</h2><button class="icon-btn" data-close>${ic('close')}</button></div>
+      <p class="sub">Оберіть сцену для питання або залиште «Випадкова» — тоді сцена підбирається автоматично (з урахуванням теми квізу).</p>
+      <div class="chips pic-tabs">${Scenes.CATS.filter(c => Scenes.list.some(s => s.cat === c.id)).map(c => `<button type="button" class="chip ${c.id === curCat ? 'on' : ''}" data-cat="${c.id}">${esc(c.name)} <small>${Scenes.list.filter(s => s.cat === c.id).length}</small></button>`).join('')}</div>
+      <div class="pic-grid" id="pic-grid"></div></div>`;
     document.body.appendChild(m);
+    const grid = $('#pic-grid', m);
+    const draw = cat => {
+      grid.innerHTML = `<button type="button" class="pic-opt ${!cur ? 'sel' : ''}" data-pic=""><span class="pic-rand">${ic('dice')}</span><b>Випадкова</b></button>` +
+        Scenes.list.filter(s => s.cat === cat).map(s => `<button type="button" class="pic-opt ${cur === s.id ? 'sel' : ''}" data-pic="${s.id}">${Scenes.svg(s.id)}<b>${esc(s.title)}</b></button>`).join('');
+      $$('.pic-tabs .chip', m).forEach(c => c.classList.toggle('on', c.dataset.cat === cat));
+    };
+    draw(curCat);
     const close = () => m.remove();
     $$('[data-close]', m).forEach(b => b.onclick = close);
     m.addEventListener('mousedown', e => { if (e.target === m) close(); });
-    m.addEventListener('click', e => { const b = e.target.closest('[data-pic]'); if (b) { onPick(b.dataset.pic); close(); SFX.pop(); } });
+    m.addEventListener('click', e => {
+      const t = e.target.closest('[data-cat]'); if (t) { draw(t.dataset.cat); SFX.click(); return; }
+      const b = e.target.closest('[data-pic]'); if (b) { onPick(b.dataset.pic); close(); SFX.pop(); }
+    });
   }
 
   // ── Вибір ігрового режиму ──

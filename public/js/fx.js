@@ -22,7 +22,7 @@
     if (!ctx) return;
     const t = ctx.currentTime;
     sfxBus.gain.setTargetAtTime(cfg.muted ? 0 : cfg.sfx, t, 0.05);
-    musicBus.gain.setTargetAtTime(cfg.muted ? 0 : cfg.music * 0.6, t, 0.08);
+    musicBus.gain.setTargetAtTime(cfg.muted ? 0 : cfg.music * 0.9, t, 0.08);
   }
   function tone(freq, dur = 0.12, type = 'sine', vol = 0.15, delay = 0, slide = 0, bus) {
     const c = ac(); if (!c) return;
@@ -50,34 +50,23 @@
     s.start(c.currentTime + delay);
   }
 
-  // ── Музичні теми (простий чіптюн-секвенсор) ──
-  const N = n => 440 * Math.pow(2, (n - 69) / 12); // MIDI → Гц
-  const TRACKS = {
-    lobby: { bpm: 112, bass: [48, 48, 55, 55, 53, 53, 50, 55], lead: [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 81, 77, 79, 0], wave: 'triangle', hat: true },
-    game: { bpm: 128, bass: [45, 45, 52, 52, 48, 48, 50, 52], lead: [69, 0, 72, 0, 76, 74, 72, 0, 67, 0, 71, 0, 74, 72, 71, 0], wave: 'square', hat: true },
-    tense: { bpm: 150, bass: [40, 40, 40, 43, 40, 40, 46, 45], lead: [64, 0, 67, 0, 70, 0, 69, 67, 64, 0, 63, 0, 64, 0, 0, 0], wave: 'sawtooth', hat: true },
-    space: { bpm: 96, bass: [41, 41, 48, 48, 45, 45, 43, 43], lead: [77, 81, 84, 88, 84, 81, 77, 72, 76, 79, 84, 79, 76, 72, 74, 0], wave: 'sine', hat: false },
-    hack: { bpm: 122, bass: [38, 38, 38, 41, 43, 43, 36, 36], lead: [74, 74, 0, 77, 0, 74, 72, 0, 69, 0, 72, 74, 0, 0, 77, 76], wave: 'square', hat: true },
-    victory: { bpm: 120, bass: [48, 52, 55, 60, 53, 57, 60, 65], lead: [72, 76, 79, 84, 79, 84, 88, 0, 77, 81, 84, 89, 84, 89, 91, 0], wave: 'triangle', hat: true },
-  };
-  let musicTimer = null, musicName = null, step = 0;
-  function startMusic(name) {
-    if (musicName === name) return;
-    stopMusic();
-    const tr = TRACKS[name]; if (!tr) return;
-    musicName = name; step = 0;
-    const sixteenth = 60 / tr.bpm / 4;
-    musicTimer = setInterval(() => {
-      if (!ctx || cfg.muted || !cfg.music) { step++; return; }
-      const i = step % 16;
-      if (i % 2 === 0) { const b = tr.bass[(step >> 1) % tr.bass.length]; tone(N(b), sixteenth * 1.8, 'triangle', 0.16, 0, 0, musicBus); }
-      const l = tr.lead[i]; if (l) tone(N(l), sixteenth * 1.6, tr.wave, tr.wave === 'sine' ? 0.09 : 0.045, 0, 0, musicBus);
-      if (tr.hat && i % 4 === 2) noise(0.03, 0.05, 0, musicBus);
-      if (i % 8 === 0) { tone(60, 0.12, 'sine', 0.22, 0, 0.5, musicBus); }
-      step++;
-    }, sixteenth * 1000);
+  // ── Музика: зациклені мелодії з music.js ──
+  const MODE_TRACK = { lobby: 'robodisco', game: 'pixel', tense: 'chase', space: 'space', hack: 'hacker', victory: 'victory' };
+  let wanted = null; // що просить сторінка (режим гри)
+  function effectiveTrack() {
+    if (!wanted) return null;
+    if (wanted !== 'victory' && cfg.track && cfg.track !== 'auto' && global.Music && Music.has(cfg.track)) return cfg.track;
+    return MODE_TRACK[wanted] || (global.Music && Music.has(wanted) ? wanted : null);
   }
-  function stopMusic() { clearInterval(musicTimer); musicTimer = null; musicName = null; }
+  function startMusic(name) { wanted = name; syncMusic(); }
+  function stopMusic() { wanted = null; global.Music && Music.stop(); }
+  function syncMusic() {
+    if (!global.Music) return;
+    const id = effectiveTrack();
+    if (!id) return Music.stop();
+    const c = ac(); if (!c) return;
+    Music.play(c, musicBus, id);
+  }
 
   const SFX = {
     click: () => tone(660, 0.05, 'square', 0.05),
@@ -98,12 +87,13 @@
     alarm: () => [880, 660, 880, 660].forEach((f, i) => tone(f, 0.12, 'sawtooth', 0.07, i * 0.14)),
     music: name => (name ? startMusic(name) : stopMusic()),
     lobbyStart: () => startMusic('lobby'),
-    lobbyStop: () => { if (musicName === 'lobby') stopMusic(); },
+    lobbyStop: () => { if (wanted === 'lobby') stopMusic(); },
     isMuted: () => cfg.muted,
     toggle() { cfg.muted = !cfg.muted; save(); applyVolumes(); return cfg.muted; },
     unlock: () => ac(),
     get cfg() { return Object.assign({}, cfg); },
-    set(k, v) { cfg[k] = v; save(); applyVolumes(); },
+    set(k, v) { cfg[k] = v; save(); applyVolumes(); if (k === 'track' || ((k === 'music' || k === 'muted') && v)) syncMusic(); },
+    get wanted() { return wanted; },
   };
 
   // ── Панель звуку (і автопродовження для вчителя) ──
@@ -127,6 +117,9 @@
             <input type="range" min="0" max="100" value="${Math.round(cfg.music * 100)}" data-k="music"></label>
           <label class="sd-row"><span class="sd-ic">${ic('sound')}</span><span class="sd-lbl">Звуки</span>
             <input type="range" min="0" max="100" value="${Math.round(cfg.sfx * 100)}" data-k="sfx"></label>
+          <label class="sd-row sd-track"><span class="sd-ic">${ic('music')}</span><select data-k="track">
+            <option value="auto">Авто (під режим гри)</option>${(global.Music ? Music.tracks : []).map(t => `<option value="${t.id}" ${cfg.track === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+          </select><button type="button" class="sd-prev" title="Послухати">${ic('play')}</button></label>
           <label class="sd-row toggle sd-tg"><input type="checkbox" data-k="muted" ${cfg.muted ? 'checked' : ''}> Вимкнути все</label>
           ${a ? `<div class="sd-sep"></div>
           <label class="sd-row toggle sd-tg"><input type="checkbox" data-auto="on" ${a.on ? 'checked' : ''}> ${ic('auto')} Автопродовження</label>
@@ -136,6 +129,10 @@
         <button type="button" class="sd-btn ${cfg.muted ? 'muted' : ''} ${a && a.on ? 'auto-on' : ''}" title="Звук${a ? ' і автопродовження' : ''}">${ic(cfg.muted ? 'mute' : 'sliders')}${a && a.on ? `<span class="sd-badge">${ic('auto')}</span>` : ''}</button>`;
       box.querySelector('.sd-btn').onclick = () => { ac(); box.classList.toggle('open'); };
       box.querySelectorAll('input[type=range]').forEach(r => r.oninput = () => { SFX.set(r.dataset.k, r.value / 100); if (r.dataset.k === 'sfx') SFX.click(); });
+      const sel = box.querySelector('select[data-k=track]');
+      sel.value = cfg.track || 'auto';
+      sel.onchange = () => { SFX.set('track', sel.value); if (!wanted) preview(); };
+      box.querySelector('.sd-prev').onclick = () => preview(true);
       const m = box.querySelector('[data-k=muted]'); m.onchange = () => { SFX.set('muted', m.checked); draw(); box.classList.add('open'); };
       const au = box.querySelector('[data-auto]');
       if (au) au.onchange = () => { panelAuto.set({ on: au.checked }); draw(); box.classList.add('open'); };
@@ -143,6 +140,21 @@
     };
     draw();
     return { refresh: () => { const open = box.classList.contains('open'); draw(); if (open) box.classList.add('open'); } };
+  }
+
+  // Прослуховування мелодії в панелі (коли гра ще не грає музику)
+  let prevTimer = null;
+  function preview(toggle) {
+    if (!global.Music) return;
+    const c = ac(); if (!c) return;
+    if (toggle && Music.current && !wanted) { Music.stop(); clearTimeout(prevTimer); return; }
+    if (cfg.muted) SFX.set('muted', false);
+    if (!cfg.music) SFX.set('music', 0.4);
+    const id = cfg.track && cfg.track !== 'auto' ? cfg.track : MODE_TRACK[wanted || 'lobby'];
+    if (wanted) { syncMusic(); return; }
+    Music.play(c, musicBus, id);
+    clearTimeout(prevTimer);
+    prevTimer = setTimeout(() => { if (!wanted) Music.stop(); }, 12000);
   }
 
   // ── Конфеті ──
@@ -207,7 +219,7 @@
   // Картинка питання: анімована сцена з Бріком
   function questionPic(q, cls = '') {
     if (!global.Scenes) return '';
-    const id = q && q.pic && Scenes.has(q.pic) ? q.pic : Scenes.pick(q && (q.id || q.text));
+    const id = q && q.pic && Scenes.has(q.pic) ? q.pic : Scenes.pick(q && (q.id || q.qid || q.text), q && q.theme);
     return Scenes.svg(id, { cls });
   }
 

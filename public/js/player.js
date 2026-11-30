@@ -99,7 +99,7 @@
       Object.assign(me, { joined: true, playerId: res.playerId, score: 0, mode: res.mode || 'classic', team: res.team || null, paced: !!res.paced });
       saveRejoin();
       SFX.join();
-      if (res.state === 'lobby') { renderLobby(); show('s-lobby'); }
+      if (res.state === 'lobby') { renderLobby(); show('s-lobby'); SFX.music('lobby'); }
     });
   });
 
@@ -143,7 +143,9 @@
   });
 
   // ── 5–6. Питання ──
+  const MODE_MUSIC = { classic: 'game', towers: 'game', bug: 'tense', race: 'space', crypto: 'hack' };
   socket.on('game:question', q => {
+    SFX.music(MODE_MUSIC[me.mode] || 'game');
     clockOffset = q.serverNow - Date.now();
     current = q; answered = false;
     clearTimeout(autoNext);
@@ -151,7 +153,7 @@
     const startIn = (q.startsAt - clockOffset) - Date.now();
     if (startIn > 400) {
       show('s-ready');
-      $('#ready-pic').innerHTML = FX.questionPic({ id: q.qid, pic: q.pic, text: q.text });
+      $('#ready-pic').innerHTML = FX.questionPic({ id: q.qid, pic: q.pic, text: q.text, theme: q.theme });
       $('#ready-n').textContent = q.total ? `Питання ${q.index + 1} з ${q.total}` : `Питання ${q.index + 1}`;
       const t = TYPE_LABEL[q.type];
       $('#ready-type').innerHTML = `${t.icon} ${t.name}`;
@@ -174,7 +176,7 @@
     if (current !== q || answered) return;
     show('s-question');
     $('#q-num').textContent = q.total ? `${q.index + 1}/${q.total}` : `Питання ${q.index + 1}`;
-    $('#q-pic').innerHTML = FX.questionPic({ id: q.qid, pic: q.pic, text: q.text });
+    $('#q-pic').innerHTML = FX.questionPic({ id: q.qid, pic: q.pic, text: q.text, theme: q.theme });
     $('#q-text').textContent = q.text;
     $('#q-hint').innerHTML = q.type === 'multi' ? `Обери всі правильні (їх ${q.needed}) і натисни «Відповісти»` : (q.points === 'double' ? `${ic('bolt')} Подвійні бали!` : '');
     drawStrip();
@@ -457,6 +459,8 @@
 
   // ── 10. Фінал ──
   socket.on('game:end', r => {
+    SFX.music(r.rank <= 3 ? 'victory' : null);
+    setTimeout(() => SFX.music(null), 14000);
     clearRejoin();
     clearTimeout(autoNext);
     const medalColor = { 1: '#FFC93C', 2: '#C9D2E3', 3: '#E8975A' };
@@ -476,6 +480,7 @@
   socket.on('game:closed', () => { toast('Гру завершено вчителем', 'bad'); resetAll(); });
 
   function resetAll() {
+    SFX.music(null);
     clearRejoin(); clearTimeout(autoNext);
     Object.assign(me, { pin: null, playerId: null, nickname: '', avatar: Robot.random(), joined: false, score: 0, mode: 'classic', team: null, paced: false });
     Object.assign(st, { pos: 0, coins: 0, caught: false, streak: 0 });
